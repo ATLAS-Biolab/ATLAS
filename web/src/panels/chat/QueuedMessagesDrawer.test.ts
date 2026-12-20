@@ -40,11 +40,11 @@ async function mountQueuePanel(options: {
   queued?: QueuedMessageItem[];
   messagesEmpty?: boolean;
   composerHint?: string;
-  onSend?: ReturnType<typeof vi.fn>;
-  onCancel?: ReturnType<typeof vi.fn>;
-  onQueueSend?: ReturnType<typeof vi.fn>;
-  onQueueEdit?: ReturnType<typeof vi.fn>;
-  onQueueDelete?: ReturnType<typeof vi.fn>;
+  onSend?: (...args: unknown[]) => void;
+  onCancel?: () => void;
+  onQueueSend?: (...args: unknown[]) => void;
+  onQueueEdit?: (...args: unknown[]) => void;
+  onQueueDelete?: (...args: unknown[]) => void;
 } = {}) {
   const pinia = createPinia();
   setActivePinia(pinia);

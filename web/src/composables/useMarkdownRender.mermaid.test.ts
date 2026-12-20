@@ -28,6 +28,9 @@ describe("renderMermaidIn", () => {
       return {
         svg: `<svg id="${id}"><text>${label}</text></svg>`,
         diagramType: "flowchart",
+        width: 200,
+        height: 100,
+        warnings: [],
         bindFunctions: () => undefined,
       };
     });

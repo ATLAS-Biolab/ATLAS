@@ -690,9 +690,6 @@ export async function ensureMermaid(theme?: MermaidTheme): Promise<MermaidApi> {
   const mermaid = await loadMermaid();
   const next = theme ?? preferredMermaidTheme();
   if (mermaidTheme === next) return mermaid;
-  const marker = next === "dark" ? "#8b93a7" : "#6b7280";
-  const shadow =
-    next === "dark" ? "rgba(0, 0, 0, 0.28)" : "rgba(15, 23, 42, 0.05)";
   mermaid.initialize({
     startOnLoad: false,
     // Parse failures otherwise draw a ~2412px error SVG onto document.body and
@@ -710,9 +707,7 @@ export async function ensureMermaid(theme?: MermaidTheme): Promise<MermaidApi> {
       padding: 18,
       nodeSpacing: 42,
       rankSpacing: 52,
-      htmlLabels: true,
       useMaxWidth: true,
-      defaultRenderer: "elk",
     },
     sequence: {
       actorMargin: 28,
@@ -720,13 +715,6 @@ export async function ensureMermaid(theme?: MermaidTheme): Promise<MermaidApi> {
       mirrorActors: false,
       useMaxWidth: true,
     },
-    themeCSS: [
-      ".nodeLabel { font-weight: 500; letter-spacing: 0.01em; }",
-      ".edgePath .path { stroke-width: 1.65px; }",
-      ".flowchart-link { stroke-width: 1.65px; }",
-      `.marker { fill: ${marker}; stroke: ${marker}; }`,
-      `.node rect, .node polygon { filter: drop-shadow(0 1px 1.5px ${shadow}); }`,
-    ].join("\n"),
   });
   mermaidTheme = next;
   return mermaid;

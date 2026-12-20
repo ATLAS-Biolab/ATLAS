@@ -74,7 +74,7 @@ function assertStrictMonitorClean() {
   expect(vueErrors).toEqual([]);
   expect(vueWarnings).toEqual([]);
   const unexpectedConsoleErrors = (consoleErrorSpy?.mock.calls ?? []).filter(
-    (args) => !String(args[0] ?? "").includes("KaTeX"),
+    (args: unknown[]) => !String(args[0] ?? "").includes("KaTeX"),
   );
   expect(unexpectedConsoleErrors).toEqual([]);
 }
