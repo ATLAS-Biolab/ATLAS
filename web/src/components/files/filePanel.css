@@ -1,0 +1,396 @@
+.file-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: transparent;
+  padding: 0.85rem;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  flex: none;
+}
+.panel-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--atlas-fg);
+}
+.file-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.upload-input {
+  display: none;
+}
+.root-switch {
+  margin-bottom: 0.55rem;
+}
+.prompt-body {
+  display: grid;
+  gap: 6px;
+  padding: 4px 0 8px;
+}
+.prompt-input {
+  width: 100%;
+}
+.prompt-error {
+  margin: 0;
+  padding-inline: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--atlas-danger);
+}
+.prompt-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.move-crumbs {
+  margin-bottom: 8px;
+}
+.move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 8rem;
+  max-height: 16rem;
+  overflow: auto;
+}
+.move-empty {
+  margin: 1.5rem 0;
+  text-align: center;
+  color: var(--atlas-fg-subtle);
+  font-size: 0.86rem;
+}
+.move-folder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.45rem;
+  border: 0;
+  border-radius: var(--atlas-radius-sm);
+  background: transparent;
+  color: var(--atlas-fg);
+  text-align: left;
+  cursor: pointer;
+}
+.move-folder:hover {
+  background: var(--atlas-surface-hover);
+}
+.list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.list-mask {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  background: color-mix(in srgb, var(--atlas-bg, #fff) 72%, transparent);
+}
+.list-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--atlas-border);
+  border-top-color: var(--atlas-fg-muted);
+  border-radius: 50%;
+  animation: file-list-spin 0.7s linear infinite;
+}
+@keyframes file-list-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .list-spinner {
+    animation: none;
+  }
+}
+.tree-row {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--atlas-radius-sm);
+  background: transparent;
+  color: var(--atlas-fg);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  transition: background 0.1s ease;
+}
+.tree-row:hover,
+.tree-row.menu-open {
+  background: var(--atlas-surface-hover);
+}
+.tree-row.is-dragging {
+  opacity: 0.45;
+}
+.tree-row.drop-target,
+.breadcrumb-item.drop-target {
+  background: color-mix(in srgb, var(--atlas-accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--atlas-accent) 45%, transparent);
+}
+.tree-row.active {
+  background: var(--surface-3);
+  border-color: transparent;
+  color: var(--atlas-fg);
+}
+/* Locate flash from file_tree.reveal — dashed, not a second solid selection. */
+.tree-row.revealed {
+  background: color-mix(in srgb, var(--atlas-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--atlas-accent) 45%, transparent);
+  border-style: dashed;
+  animation: reveal-pulse 1.2s ease-out 1;
+}
+.tree-row.revealed .item-ic {
+  color: var(--atlas-accent);
+}
+@keyframes reveal-pulse {
+  0% {
+    background: color-mix(in srgb, var(--atlas-accent) 28%, transparent);
+  }
+  100% {
+    background: color-mix(in srgb, var(--atlas-accent) 10%, transparent);
+  }
+}
+.breadcrumb-bar {
+  flex: none;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.1rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.3rem 0.4rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--atlas-radius-sm);
+  background: var(--atlas-surface-hover);
+  font-size: 0.78rem;
+}
+.breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--atlas-fg-muted);
+  cursor: pointer;
+  padding: 0.1rem 0.2rem;
+  border-radius: var(--atlas-radius-sm);
+  font-size: inherit;
+  text-align: left;
+}
+.breadcrumb-item:hover {
+  background: var(--atlas-surface);
+  color: var(--atlas-fg);
+}
+.breadcrumb-item.active {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--atlas-fg);
+  font-weight: 600;
+  cursor: default;
+}
+.breadcrumb-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+.breadcrumb-item.active:hover {
+  background: transparent;
+}
+.breadcrumb-sep {
+  color: var(--atlas-fg-subtle);
+  margin: 0 0.1rem;
+}
+.tree-row :deep(.atlas-popover) {
+  flex: 1 1 auto;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: auto;
+}
+.row-preview-hit {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+.row-slot {
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.row-enter {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--atlas-fg-subtle);
+  pointer-events: none;
+}
+.item-ic {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--atlas-fg-muted);
+}
+.item-ic.ft-folder {
+  color: #c4a35a;
+}
+.item-ic.ft-folder :deep(.ico) {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-meta-name {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.row-meta-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.row-meta-line + .row-meta-line {
+  margin-top: 2px;
+}
+.row-meta-line span:last-child {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* Row menu shares the single trailing slot with the folder chevron. */
+.row-menu-btn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--atlas-fg-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.1s ease,
+    color 0.1s ease,
+    background 0.1s ease;
+}
+.row-menu-btn :deep(.ico) {
+  display: block;
+}
+.tree-row:hover .row-menu-btn,
+.tree-row:focus-within .row-menu-btn,
+.row-menu-btn.active,
+.row-menu-btn:disabled {
+  opacity: 1;
+}
+.tree-row:hover .row-slot:has(.row-menu-btn) .row-enter,
+.tree-row:focus-within .row-slot:has(.row-menu-btn) .row-enter,
+.tree-row.menu-open .row-slot:has(.row-menu-btn) .row-enter {
+  opacity: 0;
+}
+.row-menu-btn:hover:not(:disabled),
+.row-menu-btn.active {
+  color: var(--atlas-fg);
+  background: var(--atlas-surface);
+}
+.row-menu-btn:disabled {
+  cursor: default;
+}
+@media (hover: none) {
+  .row-menu-btn {
+    opacity: 1;
+  }
+  .row-slot:has(.row-menu-btn) .row-enter {
+    opacity: 0;
+  }
+}
+.row-spinner {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--atlas-border);
+  border-top-color: var(--atlas-fg-muted);
+  border-radius: 50%;
+  animation: file-list-spin 0.7s linear infinite;
+}
+/* 高于文件详情气泡（1200），低于确认框和 toast。 */
+.file-row-menu {
+  position: fixed;
+  z-index: 1300;
+  width: max-content;
+  min-width: min(13.75rem, 100%);
+  max-width: min(20rem, calc(100vw - 16px));
+}
+.file-row-menu :deep(.atlas-menu) {
+  width: max-content;
+  min-width: 13.75rem;
+  max-width: 100%;
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+}
+.list.drag-over {
+  border: 2px dashed var(--atlas-accent);
+  border-radius: var(--atlas-radius-sm);
+  background: var(--atlas-accent-muted);
+}
+.drop-hint {
+  margin: 0.75rem 0.25rem;
+  font-size: 0.82rem;
+  color: var(--atlas-accent);
+  text-align: center;
+  font-weight: 600;
+}

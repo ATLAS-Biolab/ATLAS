@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/types/permission_updated.schema.json",
+  "title": "permission.updated payload",
+  "type": "object",
+  "required": ["status", "request_id"],
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["pending", "resolved", "timed_out"]
+    },
+    "request_id": { "type": "string", "minLength": 1 },
+    "request": { "$ref": "#/$defs/permission_request" },
+    "decision": { "type": "boolean" },
+    "default": { "type": "boolean" }
+  },
+  "$defs": {
+    "permission_request": {
+      "type": "object",
+      "required": ["request_id", "tool_name", "operation", "parameters"],
+      "additionalProperties": true,
+      "properties": {
+        "request_id": { "type": "string", "minLength": 1 },
+        "tool_name": { "type": "string", "minLength": 1 },
+        "operation": { "type": "string" },
+        "parameters": { "type": "object" },
+        "timeout_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "default_decision": { "type": "boolean" },
+        "allow_remember": { "type": "boolean" },
+        "agent_id": { "type": ["string", "null"] },
+        "agent_name": { "type": ["string", "null"] },
+        "run_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["available", "providers"],
+  "properties": {
+    "available": { "type": "boolean" },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provider_id", "display_name", "endpoint", "configurable", "models",
+          "selected_model_ids", "configured", "updated_at", "requires_key"
+        ],
+        "properties": {
+          "provider_id": { "type": "string" },
+          "display_name": { "type": "string" },
+          "endpoint": { "type": ["string", "null"] },
+          "credential_kind": { "enum": ["api_key", "google_service_account", "custom_openai"] },
+          "project_id": { "type": ["string", "null"] },
+          "configurable": { "type": "boolean" },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["model_id", "display_name"],
+              "properties": {
+                "model_id": { "type": "string" },
+                "display_name": { "type": "string" },
+                "provider_id": { "type": "string" },
+                "provider_name": { "type": "string" }
+              }
+            }
+          },
+          "selected_model_ids": { "type": "array", "items": { "type": "string" } },
+          "configured": { "type": "boolean" },
+          "updated_at": { "type": ["string", "null"], "format": "date-time" },
+          "requires_key": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/composer/composer_context.schema.json",
+  "title": "ComposerContext",
+  "type": "object",
+  "required": ["mentions"],
+  "additionalProperties": false,
+  "properties": {
+    "mentions": {
+      "type": "array",
+      "items": { "$ref": "composer_mention.schema.json" },
+      "default": []
+    },
+    "slash_command": {
+      "oneOf": [
+        { "$ref": "slash_command_invocation.schema.json" },
+        { "type": "null" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,143 @@
+# ATLAS all-in-one Docker Compose stack (Linux / macOS / Windows Docker Desktop).
+#
+# Quick start:
+#   1. Generate `.env` from `.env.example` (see README.md).
+#   2. Build & start all services:
+#        docker compose up -d --build
+#      (Optional mirrors / Ketcher 2D editor: USE_CN_MIRROR=1 or FETCH_KETCHER=1)
+#   3. Create the initial administrator account:
+#        docker compose exec api python scripts/ensure_admin.py
+#   4. Open http://127.0.0.1:8080 (override port via ATLAS_WEB_PORT).
+
+services:
+  # Builds the isolated scientific Python/Node.js sandbox image once and exits cleanly.
+  sandbox-image:
+    build:
+      context: .
+      dockerfile: deploy/sandbox/Dockerfile
+      args:
+        USE_CN_MIRROR: ${USE_CN_MIRROR:-0}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+    image: ${ATLAS_SANDBOX_IMAGE:-atlas-sandbox:latest}
+    entrypoint: ["python", "-c", "pass"]
+    restart: "no"
+
+  # Isolated sandbox scheduler & SecretEgressProxy (the only service with Docker socket access).
+  sandbox-runner:
+    build:
+      context: .
+      dockerfile: deploy/sandbox-runner/Dockerfile
+      args:
+        USE_CN_MIRROR: ${USE_CN_MIRROR:-0}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+    image: atlas-sandbox-runner:latest
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    environment:
+      ATLAS_LOAD_DOTENV: "0"
+      ATLAS_SANDBOX_TOKEN: ${ATLAS_SANDBOX_TOKEN:?Set ATLAS_SANDBOX_TOKEN in .env (see README)}
+      ATLAS_CALLBACK_BASE_URL: http://api:8000
+      ATLAS_SANDBOX_IMAGE: ${ATLAS_SANDBOX_IMAGE:-atlas-sandbox:latest}
+      ATLAS_SANDBOX_STORAGE_ROOT: /runner/data/workspace
+      ATLAS_SANDBOX_SHARED_CONDA_ROOT: /runner/data/sandbox-conda
+      ATLAS_SANDBOX_NETWORK_MODE: ${ATLAS_SANDBOX_NETWORK_MODE:-bridge}
+      ATLAS_SANDBOX_CPU_LIMIT: ${ATLAS_SANDBOX_CPU_LIMIT:-2}
+      ATLAS_SANDBOX_MEMORY_LIMIT: ${ATLAS_SANDBOX_MEMORY_LIMIT:-2g}
+      ATLAS_SANDBOX_PIDS_LIMIT: ${ATLAS_SANDBOX_PIDS_LIMIT:-256}
+      ATLAS_SECRET_EGRESS_ENABLED: ${ATLAS_SECRET_EGRESS_ENABLED:-true}
+      ATLAS_SECRET_EGRESS_HOST: sandbox-runner
+      ATLAS_SECRET_EGRESS_NETWORK: ${ATLAS_SECRET_EGRESS_NETWORK:-atlas-compose-secret-egress}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - atlas_data:/runner/data
+    expose:
+      - "8010"
+    depends_on:
+      sandbox-image:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8010/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+    restart: unless-stopped
+    networks:
+      - sandbox-internal
+      - secret-egress
+      - runner-egress
+
+  # FastAPI backend & agent orchestration engine (never mounts Docker socket).
+  api:
+    build:
+      context: .
+      target: api
+      args:
+        USE_CN_MIRROR: ${USE_CN_MIRROR:-0}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+    env_file:
+      - .env
+    environment:
+      ATLAS_LOAD_DOTENV: "0"
+      ATLAS_DATABASE_URL: ${ATLAS_DATABASE_URL:-sqlite+aiosqlite:////app/data/atlas.db}
+      ATLAS_STORAGE_ROOT: /app/data/workspace
+      ATLAS_CONTAINER_RUNTIME: ${ATLAS_CONTAINER_RUNTIME:-sandbox}
+      ATLAS_SANDBOX_URL: http://sandbox-runner:8010
+      ATLAS_CALLBACK_BASE_URL: http://api:8000
+      ATLAS_SANDBOX_TOKEN: ${ATLAS_SANDBOX_TOKEN:?Set ATLAS_SANDBOX_TOKEN in .env (see README)}
+    volumes:
+      - atlas_data:/app/data
+    expose:
+      - "8000"
+    depends_on:
+      sandbox-runner:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - frontend
+      - sandbox-internal
+
+  # Vue 3 research workbench served by Nginx with unbuffered SSE proxying.
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        USE_CN_MIRROR: ${USE_CN_MIRROR:-0}
+        FETCH_KETCHER: ${FETCH_KETCHER:-0}
+        KETCHER_DIST_URL: ${KETCHER_DIST_URL:-}
+    ports:
+      - "${ATLAS_WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - frontend
+
+volumes:
+  atlas_data:
+
+networks:
+  frontend:
+  runner-egress:
+  sandbox-internal:
+    internal: true
+  secret-egress:
+    name: ${ATLAS_SECRET_EGRESS_NETWORK:-atlas-compose-secret-egress}
+    internal: true

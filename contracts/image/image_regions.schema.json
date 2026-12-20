@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.dev/contracts/image/image_regions.schema.json",
+  "title": "ImageRegions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "source", "source_size", "regions"],
+  "properties": {
+    "version": { "const": 1 },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "source_size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1, "maximum": 20000 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 20000 }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/region" }
+    }
+  },
+  "$defs": {
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "instruction": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "region": {
+      "oneOf": [
+        { "$ref": "#/$defs/rect" },
+        { "$ref": "#/$defs/brush" },
+        { "$ref": "#/$defs/point" }
+      ]
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "shape", "x", "y", "w", "h", "instruction"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "shape": { "const": "rect" },
+        "x": { "$ref": "#/$defs/unit" },
+        "y": { "$ref": "#/$defs/unit" },
+        "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "instruction": { "$ref": "#/$defs/instruction" }
+      }
+    },
+    "brush": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "shape", "points", "width", "instruction"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "shape": { "const": "brush" },
+        "points": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 512,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              { "$ref": "#/$defs/unit" },
+              { "$ref": "#/$defs/unit" }
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": false
+          }
+        },
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "instruction": { "$ref": "#/$defs/instruction" }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "shape", "x", "y", "instruction"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "shape": { "const": "point" },
+        "x": { "$ref": "#/$defs/unit" },
+        "y": { "$ref": "#/$defs/unit" },
+        "instruction": { "$ref": "#/$defs/instruction" }
+      }
+    }
+  }
+}

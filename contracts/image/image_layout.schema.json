@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.dev/contracts/image/image_layout.schema.json",
+  "title": "ImageLayout",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "base", "base_size", "output", "layers"],
+  "properties": {
+    "version": { "const": 1 },
+    "base": { "$ref": "#/$defs/path" },
+    "base_size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1, "maximum": 20000 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 20000 }
+      }
+    },
+    "output": { "$ref": "#/$defs/path" },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/layer" }
+    }
+  },
+  "$defs": {
+    "path": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "$ref": "#/$defs/unit" },
+        "y": { "$ref": "#/$defs/unit" },
+        "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "plate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color"],
+      "properties": {
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "padding": { "type": "number", "minimum": 0, "maximum": 0.25 },
+        "radius": { "type": "number", "minimum": 0, "maximum": 0.5 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["kind"],
+      "maxProperties": 16,
+      "properties": {
+        "kind": { "type": "string", "minLength": 1, "maxLength": 64 }
+      },
+      "additionalProperties": {
+        "type": ["string", "number", "boolean", "null"],
+        "maxLength": 2048
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "box"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "path": { "$ref": "#/$defs/path" },
+        "box": { "$ref": "#/$defs/box" },
+        "plate": { "$ref": "#/$defs/plate" },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    }
+  }
+}

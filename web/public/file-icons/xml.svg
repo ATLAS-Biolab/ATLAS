@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72" fill="none" role="img" aria-labelledby="title">
+  <title id="title">XML 图标设计预览</title>
+  <defs>
+    <linearGradient id="ink" x1="9" y1="15" x2="56" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#9CCDD3"/><stop offset="1" stop-color="#5FAAB8"/></linearGradient>
+    <linearGradient id="node" x1="29" y1="21" x2="38" y2="54" gradientUnits="userSpaceOnUse"><stop stop-color="#C7EBE9"/><stop offset="1" stop-color="#7DC3C8"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="155%" height="155%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#78B8BE" flood-opacity=".12"/></filter>
+  </defs>
+  <g filter="url(#shadow)" stroke="url(#ink)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 18 7 36l13 18"/>
+    <path d="m44 18 13 18-13 18"/>
+  </g>
+  <path d="M32 23v25M23 46h18" stroke="#83C5C9" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="32" cy="22" r="5" fill="url(#node)"/><circle cx="23" cy="50" r="5" fill="url(#node)"/><circle cx="41" cy="50" r="5" fill="url(#node)"/>
+  <path d="M30 20h2M21 48h2M39 48h2" stroke="white" stroke-opacity=".58" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

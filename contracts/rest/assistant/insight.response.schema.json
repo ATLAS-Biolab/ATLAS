@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/assistant/insight.response.schema.json",
+  "title": "AssistantInsightResponse",
+  "description": "GET /api/assistant/insight: latest pending emergent insight for the caller, or null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["insight"],
+  "properties": {
+    "insight": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "category",
+            "title",
+            "body",
+            "evidence_links",
+            "loop_id",
+            "state",
+            "created_at",
+            "expires_at"
+          ],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "category": {
+              "enum": ["pitfall_overlap", "conflict_detected", "loop_ready"]
+            },
+            "title": { "type": "string", "minLength": 1 },
+            "body": { "type": "string", "minLength": 1 },
+            "evidence_links": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["label", "href"],
+                "properties": {
+                  "label": { "type": "string", "minLength": 1 },
+                  "href": { "type": "string", "pattern": "^/agent\\?project=" }
+                }
+              }
+            },
+            "loop_id": { "type": ["string", "null"] },
+            "state": { "enum": ["pending", "opened", "dismissed", "expired"] },
+            "created_at": { "type": "string", "format": "date-time" },
+            "expires_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      ]
+    }
+  }
+}

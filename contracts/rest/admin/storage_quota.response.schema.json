@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/admin/storage_quota.response.schema.json",
+  "title": "StorageQuotaResponse",
+  "description": "Direct storage quota status (user GET /api/filesystem/quota omits admin-only quota_mode and custom_quota_bytes).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["used_bytes", "quota_bytes", "quota_source", "file_count", "scanned_at", "pending"],
+  "properties": {
+    "used_bytes": { "type": "integer", "minimum": 0 },
+    "quota_bytes": { "type": ["integer", "null"], "minimum": 0 },
+    "quota_source": { "type": "string", "enum": ["default", "custom", "unlimited"] },
+    "file_count": { "type": "integer", "minimum": 0 },
+    "scanned_at": { "type": ["string", "null"] },
+    "pending": { "type": "boolean" },
+    "quota_mode": { "type": "string", "enum": ["inherit", "custom", "unlimited"] },
+    "custom_quota_bytes": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}

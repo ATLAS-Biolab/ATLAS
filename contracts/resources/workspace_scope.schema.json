@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/resources/workspace_scope.schema.json",
+  "title": "ResourceScope",
+  "type": "object",
+  "required": ["type"],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["user", "public"]
+    },
+    "user_id": {
+      "type": "string",
+      "pattern": "^(?:(usr|user)_[0-9a-f]{12}|user_[0-9a-f]{32})$"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "user" } }, "required": ["type"] },
+      "then": { "required": ["user_id"] }
+    }
+  ]
+}

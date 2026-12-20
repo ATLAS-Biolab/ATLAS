@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/assistant/session.response.schema.json",
+  "title": "AssistantSessionResponse",
+  "description": "GET /api/assistant/session: the caller's permanent assistant thread. Same shape as a session list item.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "user_id",
+    "kind",
+    "project_id",
+    "parent_session_id",
+    "seen_run_id",
+    "title",
+    "is_active",
+    "settings",
+    "metadata",
+    "created_at",
+    "updated_at",
+    "fork_origin",
+    "review_origin",
+    "activity",
+    "activity_run_id",
+    "activity_unseen"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^web_[0-9a-f]{12}$",
+      "minLength": 16,
+      "maxLength": 16
+    },
+    "user_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "const": "assistant"
+    },
+    "project_id": {
+      "type": "null"
+    },
+    "parent_session_id": {
+      "type": "null"
+    },
+    "seen_run_id": {
+      "type": ["string", "null"]
+    },
+    "title": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "settings": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fork_origin": {
+      "type": "null"
+    },
+    "review_origin": {
+      "type": "null"
+    },
+    "activity": {
+      "enum": [
+        "idle",
+        "running",
+        "needs_answer",
+        "needs_auth",
+        "done",
+        "failed",
+        "cancelled",
+        "interrupted"
+      ]
+    },
+    "activity_run_id": {
+      "type": ["string", "null"]
+    },
+    "activity_unseen": {
+      "type": "boolean"
+    }
+  }
+}

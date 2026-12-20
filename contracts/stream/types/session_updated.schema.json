@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/types/session_updated.schema.json",
+  "title": "session.updated payload",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string" },
+    "selection": { "type": "string" },
+    "thinking_payload": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "selection": { "type": "string", "minLength": 1 },
+        "thinking_enabled": { "type": "boolean" },
+        "thinking_effort": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "route_reason": { "type": "string" },
+    "resolved_model": {
+      "type": ["object", "null"],
+      "required": ["model_id", "provider_id"],
+      "additionalProperties": true,
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1 },
+        "selection_id": { "type": "string" },
+        "credential_source": { "type": "string" },
+        "wire_model": { "type": "string" },
+        "provider_id": { "type": "string", "minLength": 1 },
+        "route_reason": { "type": "string" },
+        "was_auto": { "type": "boolean" },
+        "selection_source": { "type": "string" }
+      }
+    },
+    "degraded_from": {
+      "type": ["object", "null"],
+      "required": ["model_id"],
+      "additionalProperties": true,
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1 },
+        "provider_id": { "type": "string" }
+      }
+    },
+    "mounted_mcp": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "tool_count"],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "tool_count": { "type": "integer", "minimum": 0 },
+          "tools": { "type": "array", "items": { "type": "string" } },
+          "error": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "job": {
+      "type": ["object", "null"],
+      "required": ["job_id"],
+      "additionalProperties": true,
+      "properties": {
+        "job_id": { "type": "string", "minLength": 1 },
+        "service": { "type": ["string", "null"] },
+        "kind": { "type": ["string", "null"] },
+        "state": { "type": ["string", "null"] },
+        "queue": { "type": ["string", "null"] },
+        "log_path": { "type": ["string", "null"] },
+        "message": { "type": ["string", "null"] },
+        "count": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "workspace_paths": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "queued_messages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/queued_message" }
+    }
+  },
+  "$defs": {
+    "queued_message": {
+      "type": "object",
+      "required": ["id", "content", "created_at"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "content": { "type": "string" },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string", "pattern": "^/workspace/.+" },
+              "name": { "type": "string" },
+              "mime_type": { "type": "string" },
+              "size": { "type": "integer", "minimum": 0 },
+              "kind": { "type": "string", "enum": ["image", "file"] },
+              "sha256": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "composer_context": { "$ref": "../../composer/composer_context.schema.json" },
+        "created_at": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

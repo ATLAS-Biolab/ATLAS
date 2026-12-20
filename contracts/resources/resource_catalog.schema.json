@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/resources/resource_catalog.schema.json",
+  "title": "ResourceCatalog",
+  "description": "Declarative YAML catalog of official public resource templates (config/resources.catalog.yaml). One entry per OfficialResourceTemplate.",
+  "type": "object",
+  "required": ["resources"],
+  "additionalProperties": false,
+  "properties": {
+    "resources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["ref", "kind", "name", "slug", "version", "description", "config"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable upstream reference, e.g. atlas-data/example-db"
+        },
+        "kind": { "$ref": "resource_kind.schema.json" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "version": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "config": { "type": "object" },
+        "capabilities": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "license": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "url": { "type": "string" },
+            "research_only": { "type": "boolean" }
+          }
+        },
+        "category": {
+          "type": "string",
+          "description": "Grouping key for the resources portal page (databases or compute apps)"
+        },
+        "doc_url": {
+          "type": "string",
+          "description": "External documentation / terms link shown in the portal"
+        },
+        "tool_source": {
+          "type": "object",
+          "description": "Display-only metadata: which plugin namespace provides tools backed by this database. Never triggers loading.",
+          "additionalProperties": false,
+          "properties": {
+            "namespace": { "type": "string" },
+            "plugin": { "type": "string" },
+            "path": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

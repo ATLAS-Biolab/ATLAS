@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/sessions/preferences.request.schema.json",
+  "title": "SessionPreferencesRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": { "type": ["string", "null"] },
+    "language": { "type": "string", "enum": ["zh-CN", "en-US"] },
+    "selection": { "type": "string", "minLength": 1 },
+    "thinking_enabled": { "type": "boolean" },
+    "thinking_effort": { "type": "string", "minLength": 1 }
+  }
+}

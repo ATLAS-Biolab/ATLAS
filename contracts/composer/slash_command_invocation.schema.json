@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/composer/slash_command_invocation.schema.json",
+  "title": "SlashCommandInvocation",
+  "type": "object",
+  "required": ["name", "args", "raw"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9._-]*$",
+      "description": "Command name without leading slash"
+    },
+    "args": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tokenized arguments; quoted strings are single items"
+    },
+    "raw": {
+      "type": "string",
+      "minLength": 2,
+      "pattern": "^/",
+      "description": "Original user input, e.g. /skill onboarding"
+    }
+  }
+}

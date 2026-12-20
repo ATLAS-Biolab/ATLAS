@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/admin/storage_quota.put.request.schema.json",
+  "title": "AdminUserStorageQuotaPutRequest",
+  "description": "Set per-user storage quota exception (PUT /api/auth/admin/users/{user_id}/storage-quota).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mode"],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["inherit", "custom", "unlimited"]
+    },
+    "quota_bytes": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "custom" } } },
+      "then": { "required": ["quota_bytes"], "properties": { "quota_bytes": { "type": "integer", "minimum": 0 } } }
+    },
+    {
+      "if": { "properties": { "mode": { "enum": ["inherit", "unlimited"] } } },
+      "then": { "properties": { "quota_bytes": { "type": "null" } } }
+    }
+  ]
+}

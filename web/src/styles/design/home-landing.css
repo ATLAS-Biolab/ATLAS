@@ -1,0 +1,797 @@
+/* ATLAS brand landing — white / black product page, scarce blue. */
+
+.atlas-landing {
+  --land-bg: #ffffff;
+  --land-soft-bg: #f5f6f8;
+  --land-ink: #0b0c0e;
+  --land-muted: rgb(11 12 14 / 0.56);
+  --land-faint: rgb(11 12 14 / 0.36);
+  --land-line: rgb(11 12 14 / 0.08);
+  --land-blue: #2f5bea;
+  --land-blue-press: #2347c4;
+  --land-composer: #ffffff;
+  --land-sans: system-ui, -apple-system, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --land-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 首屏标题、输入框与演示视频共用同一宽度 */
+  --hero-w: 1080px;
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--land-bg);
+  color: var(--land-ink);
+  font-family: var(--land-sans);
+  color-scheme: light;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.atlas-landing.is-dark {
+  --land-bg: #050608;
+  --land-soft-bg: #101216;
+  --land-ink: #f4f6f9;
+  --land-muted: rgb(244 246 249 / 0.6);
+  --land-faint: rgb(244 246 249 / 0.4);
+  --land-line: rgb(255 255 255 / 0.1);
+  --land-blue: #6b8cff;
+  --land-composer: #2c2c2e;
+  color-scheme: dark;
+}
+
+/* ChatView 被 main.ts 静态引入，其 :global(html/body/#app){overflow:hidden} 会锁死文档滚动。
+   只让 html 滚动：body/#app 若也设 auto 会成为不滚动的滚动容器，导致 sticky 失效。 */
+html:has(.atlas-landing),
+body:has(.atlas-landing),
+#app:has(.atlas-landing) {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  background: #ffffff;
+}
+
+html:has(.atlas-landing) {
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+html:has(.atlas-landing.is-dark),
+body:has(.atlas-landing.is-dark),
+#app:has(.atlas-landing.is-dark) {
+  background: #050608;
+}
+
+.atlas-landing .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ---------- nav ---------- */
+
+.atlas-landing .top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 28px;
+  transition:
+    background 0.35s var(--land-ease),
+    box-shadow 0.35s var(--land-ease);
+}
+
+.atlas-landing.is-scrolled .top {
+  background: color-mix(in srgb, var(--land-bg) 96%, transparent);
+  box-shadow: 0 1px 0 var(--land-line);
+}
+
+.atlas-landing .top-brand {
+  display: flex;
+  justify-self: start;
+}
+
+.atlas-landing .theme-btn {
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+}
+
+.atlas-landing .theme-swap-enter-active,
+.atlas-landing .theme-swap-leave-active {
+  transition:
+    opacity 0.2s ease,
+    rotate 0.3s var(--land-ease),
+    scale 0.3s var(--land-ease);
+}
+
+.atlas-landing .theme-swap-enter-from {
+  opacity: 0;
+  rotate: -90deg;
+  scale: 0.6;
+}
+
+.atlas-landing .theme-swap-leave-to {
+  opacity: 0;
+  rotate: 90deg;
+  scale: 0.6;
+}
+
+.atlas-landing .top-logo {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
+.atlas-landing .top-actions {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 6px;
+}
+
+.atlas-landing .lang-wrap {
+  position: relative;
+}
+
+.atlas-landing .ghost-btn,
+.atlas-landing .solid-btn,
+.atlas-landing .chip,
+.atlas-landing .send {
+  font: inherit;
+  cursor: pointer;
+}
+
+.atlas-landing .ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--land-muted);
+  font-size: 14px;
+}
+
+.atlas-landing .ghost-btn:hover {
+  color: var(--land-ink);
+  background: color-mix(in srgb, var(--land-ink) 5%, transparent);
+}
+
+.atlas-landing .solid-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--land-ink);
+  color: var(--land-bg);
+  font-size: 14px;
+}
+
+.atlas-landing .solid-btn.large {
+  height: 52px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+
+.atlas-landing .lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  min-width: 180px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--menu-line, transparent);
+  border-radius: 24px;
+  background: var(--menu-bg, var(--land-bg));
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    0 14px 28px rgba(0, 0, 0, 0.08);
+}
+
+.atlas-landing .lang-menu button {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--land-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.atlas-landing .lang-menu button.active,
+.atlas-landing .lang-menu button:hover {
+  background: var(--menu-hover, var(--land-soft-bg));
+}
+
+/* ---------- split text: 3D per-glyph hover ---------- */
+
+.atlas-landing .split {
+  perspective: 700px;
+}
+
+.atlas-landing .split {
+  text-wrap: balance;
+}
+
+.atlas-landing .split .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.atlas-landing .split .glyph {
+  display: inline-block;
+  /* 逐字 background-clip:text 按盒裁切。英文 y 的下伸、A/S 的外缘会画出 em 盒。
+     左右内边距只在单词内部用负边距抵消，避免把词间距吃掉。 */
+  padding: 0.08em 0.07em 0.2em;
+  margin: -0.08em 0 -0.2em;
+  transform-origin: 50% 90%;
+  transition:
+    transform 0.55s var(--land-ease),
+    color 0.3s ease;
+}
+
+.atlas-landing .split .glyph + .glyph {
+  margin-left: -0.14em;
+}
+
+/* 拆成单字后字体字距不再生效，r-y 会贴在一起 */
+.atlas-landing .split .glyph[data-ch="r"] + .glyph[data-ch="y"] {
+  margin-left: -0.08em;
+}
+
+@property --spot {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* 光斑半径：离开时收拢为 0，整行回到墨色 */
+.atlas-landing .split--hover {
+  --spot: 0px;
+  transition: --spot 0.45s var(--land-ease);
+}
+
+.atlas-landing .split--hover.is-lit {
+  --spot: 0.9em;
+}
+
+.atlas-landing .split--hover .glyph {
+  color: transparent;
+  background: radial-gradient(
+    circle var(--spot) at var(--gx, -100vw) var(--gy, -100vh),
+    var(--land-blue) 55%,
+    var(--land-ink)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.atlas-landing .split--hover .glyph:hover {
+  transform: translate3d(0, -0.12em, 0.2em) rotateX(24deg);
+}
+
+.atlas-landing .split--hover .glyph:hover + .glyph,
+.atlas-landing .split--hover .glyph:has(+ .glyph:hover),
+.atlas-landing .split--hover .word:has(.glyph:hover) + .word .glyph:first-child,
+.atlas-landing .split--hover .word:has(+ .word .glyph:hover) .glyph:last-child {
+  transform: translate3d(0, -0.05em, 0) rotateX(10deg);
+}
+
+/* ---------- hero ---------- */
+
+.atlas-landing .hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 24px 56px;
+  text-align: center;
+}
+
+.atlas-landing .hero-bg {
+  position: absolute;
+  inset: -80px 0 0;
+  z-index: -2;
+  background: radial-gradient(40% 50% at 50% 0%, rgb(47 91 234 / 0.1), transparent 70%);
+  pointer-events: none;
+}
+
+.atlas-landing .dot-field {
+  position: absolute;
+  inset: -80px 0 0;
+  z-index: -1;
+  width: 100%;
+  height: calc(100% + 80px);
+  mask-image: radial-gradient(64% 72% at 50% 34%, #000 30%, transparent 78%);
+  pointer-events: none;
+}
+
+.atlas-landing .headline {
+  margin: 0 0 28px;
+  font-size: clamp(48px, 7.4vw, 104px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  cursor: default;
+}
+
+.atlas-landing .lead {
+  max-width: none;
+  margin: 0 0 40px;
+  color: var(--land-muted);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.65;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .atlas-landing .lead {
+    max-width: 22em;
+    white-space: normal;
+  }
+}
+
+.atlas-landing .home-composer {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--hero-w));
+  text-align: left;
+}
+
+/* 缓慢旋转的蓝色光晕垫在输入框下方，聚焦时变亮 */
+.atlas-landing .home-composer::before {
+  content: "";
+  position: absolute;
+  inset: 12% 2% -6%;
+  z-index: -1;
+  border-radius: 32px;
+  background: conic-gradient(
+    from var(--land-glow-a),
+    #2f5bea,
+    #8fb0ff 18%,
+    transparent 34%,
+    #5a7dff 56%,
+    transparent 74%,
+    #2f5bea
+  );
+  filter: blur(32px);
+  opacity: 0.26;
+  animation: land-glow-spin 9s linear infinite;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.atlas-landing .home-composer:focus-within::before {
+  opacity: 0.42;
+}
+
+@property --land-glow-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes land-glow-spin {
+  to {
+    --land-glow-a: 360deg;
+  }
+}
+
+.atlas-landing .composer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 14px 12px 20px;
+  border-radius: 26px;
+  background: var(--land-composer);
+  box-shadow:
+    0 0 2px color-mix(in srgb, var(--land-ink) 8%, transparent),
+    0 2px 8px color-mix(in srgb, var(--land-ink) 6%, transparent);
+  transition: box-shadow 0.22s ease;
+}
+
+.atlas-landing .composer-box:focus-within {
+  box-shadow:
+    0 0 2px color-mix(in srgb, var(--land-ink) 12%, transparent),
+    0 8px 28px color-mix(in srgb, var(--land-ink) 8%, transparent);
+}
+
+.atlas-landing .composer-textarea {
+  display: block;
+  width: 100%;
+  min-height: calc(3 * 1.625em);
+  max-height: 220px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--land-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.625;
+}
+
+.atlas-landing .composer-textarea:focus,
+.atlas-landing .composer-textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.atlas-landing .composer-bar {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.atlas-landing .composer-spacer {
+  flex: 1;
+}
+
+.atlas-landing .send {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue, #2f5bea);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.atlas-landing .send:hover:not(:disabled) {
+  background: var(--blue-press, #2347c4);
+  transform: scale(1.02);
+}
+
+.atlas-landing .send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.atlas-landing .send-ic {
+  width: 18px;
+  height: 18px;
+}
+
+.atlas-landing .chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, var(--hero-w));
+  margin-top: 18px;
+}
+
+.atlas-landing .chip {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--land-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--land-muted);
+  font-size: 13px;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.3s var(--land-ease);
+}
+
+.atlas-landing .chip:hover {
+  color: var(--land-ink);
+  border-color: color-mix(in srgb, var(--land-ink) 22%, transparent);
+  transform: translateY(-2px);
+}
+
+/* ---------- sections ---------- */
+
+.atlas-landing .section {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 120px 0;
+}
+
+.atlas-landing .section-head {
+  margin-bottom: 56px;
+}
+
+.atlas-landing .section-head h2 {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  max-width: 16em;
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- toolbox: dense capability grid ---------- */
+
+.atlas-landing .tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.atlas-landing .tool-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  padding: 24px 24px 28px;
+  border-radius: 18px;
+  background: var(--land-soft-bg);
+}
+
+.atlas-landing .tool-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--land-ink) 7%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.atlas-landing .tool-card.is-tilting::after {
+  opacity: 1;
+}
+
+.atlas-landing .tool-n {
+  display: block;
+  margin-bottom: 44px;
+  color: var(--land-faint);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-landing .tool-card h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.atlas-landing .tool-card p {
+  margin: 0;
+  color: var(--land-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* ---------- cta + footer ---------- */
+
+.atlas-landing .cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 160px 24px 140px;
+  text-align: center;
+}
+
+.atlas-landing .cta-title {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 84px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  cursor: default;
+}
+
+.atlas-landing .magnetic {
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  transition: transform 0.4s var(--land-ease);
+}
+
+.atlas-landing .foot {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--land-line);
+  color: var(--land-faint);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.atlas-landing .foot-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.atlas-landing .foot p {
+  margin: 0;
+}
+
+/* ---------- entrance + reveal ---------- */
+
+.atlas-landing.is-ready .headline .glyph {
+  animation: land-glyph-in 1s var(--land-ease) both;
+  animation-delay: calc(var(--i) * 45ms + 0.05s);
+}
+
+.atlas-landing.is-ready .lead {
+  animation: land-rise 0.9s var(--land-ease) 0.3s both;
+}
+
+.atlas-landing.is-ready .home-composer {
+  animation: land-rise 0.9s var(--land-ease) 0.4s both;
+}
+
+.atlas-landing.is-ready .chips {
+  animation: land-rise 0.9s var(--land-ease) 0.5s both;
+}
+
+/* 进场只动 opacity / translate / scale 独立属性，不占用 transform：
+   倾斜卡片、磁吸按钮和滚动缩放都写在 transform 上，二者可叠加。 */
+.atlas-landing [data-reveal] {
+  --reveal-delay: calc(var(--k, 0) * 90ms);
+  opacity: 0;
+  translate: 0 64px;
+  scale: 0.94;
+  transition:
+    opacity 0.9s var(--land-ease) var(--reveal-delay),
+    translate 1.1s var(--land-ease) var(--reveal-delay),
+    scale 1.1s var(--land-ease) var(--reveal-delay);
+}
+
+.atlas-landing .tilt[data-reveal] {
+  transition:
+    opacity 0.9s var(--land-ease) var(--reveal-delay),
+    translate 1.1s var(--land-ease) var(--reveal-delay),
+    scale 1.1s var(--land-ease) var(--reveal-delay),
+    transform 0.6s var(--land-ease);
+}
+
+.atlas-landing .tilt.is-tilting[data-reveal] {
+  transition:
+    opacity 0.9s var(--land-ease) var(--reveal-delay),
+    translate 1.1s var(--land-ease) var(--reveal-delay),
+    scale 1.1s var(--land-ease) var(--reveal-delay),
+    transform 0.12s linear;
+}
+
+.atlas-landing .magnetic[data-reveal] {
+  transition:
+    opacity 0.9s var(--land-ease) var(--reveal-delay),
+    translate 1.1s var(--land-ease) var(--reveal-delay),
+    scale 1.1s var(--land-ease) var(--reveal-delay),
+    transform 0.4s var(--land-ease);
+}
+
+.atlas-landing [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* 支持滚动时间轴的浏览器：进场进度直接绑定滚动位置，上下滚都跟手 */
+@supports (animation-timeline: view()) {
+  .atlas-landing [data-reveal] {
+    animation: land-reveal-in linear both;
+    animation-timeline: view();
+    /* 元素露出视口底部 6vh 后开始，升到 44vh 处完成，整个过程落在视线中段 */
+    animation-range:
+      cover calc(6vh + var(--k, 0) * 5vh)
+      cover calc(44vh + var(--k, 0) * 5vh);
+  }
+}
+
+@keyframes land-reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 96px;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes land-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes land-glyph-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0) rotateX(-80deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .atlas-landing .top {
+    grid-template-columns: auto 1fr;
+    padding: 12px 18px;
+  }
+
+  .atlas-landing .hero {
+    padding-top: 64px;
+  }
+
+  .atlas-landing .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atlas-landing .section {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .atlas-landing .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .atlas-landing .tool-card {
+    min-height: 0;
+  }
+
+  .atlas-landing .tool-n {
+    margin-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-landing *,
+  .atlas-landing *::before,
+  .atlas-landing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .atlas-landing [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}

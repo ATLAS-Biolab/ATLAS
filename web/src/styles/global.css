@@ -1,0 +1,562 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--atlas-font-mono);
+}
+
+/* —— Custom scrollbars (global) —— */
+/* Firefox: thin, themed. Chromium/WebKit: styled via ::-webkit-scrollbar. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--atlas-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--atlas-fg-subtle) 38%, transparent);
+  border-radius: var(--atlas-radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--atlas-fg-subtle) 62%, transparent);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Make overlay-style scrollbars not steal layout width in tight panels. */
+*::-webkit-scrollbar:vertical {
+  width: 8px;
+}
+
+*::-webkit-scrollbar:horizontal {
+  height: 8px;
+}
+
+/* Markdown tables: override global * scrollbar (see MarkdownMessage.vue + /code/atlas/web) */
+.markdown-body .md-table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-scroll-thumb) transparent;
+}
+.markdown-body .md-table-wrap::-webkit-scrollbar,
+.markdown-body .md-table-wrap::-webkit-scrollbar:horizontal {
+  height: 1px;
+}
+.markdown-body .md-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+.markdown-body .md-table-wrap::-webkit-scrollbar-thumb {
+  background: var(--md-scroll-thumb);
+  border-radius: 3px;
+  border: none;
+  background-clip: border-box;
+}
+.markdown-body .md-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: var(--md-scroll-thumb-hover);
+}
+
+body {
+  margin: 0;
+  font-family: var(--atlas-font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--atlas-bg);
+  color: var(--atlas-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--atlas-accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--atlas-accent-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* —— Shell & topbar —— */
+.atlas-shell {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--atlas-bg);
+}
+
+.atlas-topbar {
+  flex-shrink: 0;
+  height: var(--atlas-topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--atlas-border);
+  background: color-mix(in srgb, var(--atlas-bg-elevated) 88%, transparent);
+  backdrop-filter: var(--atlas-blur);
+}
+
+.atlas-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.atlas-logo {
+  display: block;
+  width: auto;
+  object-fit: contain;
+  flex: none;
+}
+
+.atlas-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+/* —— Buttons —— */
+.atlas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 15px;
+  border-radius: var(--atlas-radius-full, 999px);
+  border: 1px solid var(--atlas-border);
+  background: var(--atlas-surface);
+  color: var(--atlas-fg);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.atlas-btn:hover:not(:disabled) {
+  background: var(--atlas-surface-hover);
+  border-color: var(--atlas-border-strong);
+}
+
+.atlas-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.atlas-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--atlas-accent-muted);
+}
+
+.atlas-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.atlas-btn-primary {
+  border-color: transparent;
+  background: var(--atlas-accent);
+  color: var(--atlas-accent-fg);
+}
+
+.atlas-btn-primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--atlas-accent-hover);
+}
+
+.atlas-btn-ghost {
+  background: transparent;
+}
+
+.atlas-btn-danger {
+  border-color: color-mix(in srgb, var(--atlas-danger) 35%, var(--atlas-border));
+  color: var(--atlas-danger);
+  background: color-mix(in srgb, var(--atlas-danger) 8%, var(--atlas-surface));
+}
+
+.atlas-btn-danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--atlas-danger) 55%, var(--atlas-border));
+  background: color-mix(in srgb, var(--atlas-danger) 14%, var(--atlas-surface));
+}
+
+/* 胶囊切换：滑块与轨道同高，宽跟当前项，切换时平移。 */
+.atlas-pill-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  align-self: flex-start;
+  justify-self: start;
+  flex: none;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--atlas-radius-full, 999px);
+  background: var(--surface-2, var(--atlas-bg-muted));
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+.atlas-pill-switch--fill {
+  display: flex;
+  width: 100%;
+  align-self: stretch;
+}
+
+.atlas-pill-switch--fill > button {
+  flex: 1 1 0;
+  width: auto;
+}
+
+.atlas-pill-switch-thumb {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+  width: var(--thumb-width, 0px);
+  border-radius: var(--atlas-radius-full, 999px);
+  background: var(--bg, #fff);
+  box-shadow:
+    0 1px 1px rgb(11 12 14 / 5%),
+    0 2px 6px rgb(11 12 14 / 10%);
+  transform: translateX(var(--thumb-x, 0px));
+  transition:
+    transform 0.28s cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+[data-theme="dark"] .atlas-pill-switch-thumb {
+  background: var(--surface-3, #303030);
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 28%),
+    0 2px 8px rgb(0 0 0 / 36%);
+}
+
+.atlas-pill-switch.is-placing .atlas-pill-switch-thumb {
+  transition: none;
+}
+
+.atlas-pill-switch > button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--atlas-radius-full, 999px);
+  background: transparent;
+  color: var(--atlas-fg-muted);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.atlas-pill-switch > button:hover:not(.active) {
+  color: var(--atlas-fg);
+}
+
+.atlas-pill-switch > button.active {
+  color: var(--atlas-fg);
+}
+
+.atlas-pill-switch > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-pill-switch-thumb {
+    transition: none;
+  }
+}
+
+.atlas-btn-sm {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.atlas-btn-icon {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
+
+.atlas-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.atlas-username {
+  color: var(--atlas-fg-muted);
+  font-size: 0.875rem;
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* —— Forms —— */
+.atlas-input,
+.atlas-select,
+.atlas-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: var(--atlas-radius-full, 999px);
+  border: 1px solid var(--atlas-border);
+  background: var(--atlas-input-bg);
+  color: var(--atlas-fg);
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.atlas-input::placeholder,
+.atlas-textarea::placeholder {
+  color: var(--atlas-fg-subtle);
+}
+
+/* 输入框内显式区分选中高亮色，避免与灰底输入框（如 admin-shell）撞色。 */
+.atlas-input::selection,
+.atlas-textarea::selection {
+  background: color-mix(in srgb, var(--atlas-accent) 24%, transparent);
+  color: var(--atlas-fg);
+}
+
+.atlas-input::-moz-selection,
+.atlas-textarea::-moz-selection {
+  background: color-mix(in srgb, var(--atlas-accent) 24%, transparent);
+  color: var(--atlas-fg);
+}
+
+.atlas-input:where(:hover:not(:focus):not(:disabled)),
+.atlas-select:where(:hover:not(:focus):not(:disabled)),
+.atlas-textarea:where(:hover:not(:focus):not(:disabled)) {
+  border-color: var(--atlas-border-strong);
+}
+
+.atlas-input:where(:focus, :focus-visible),
+.atlas-select:where(:focus, :focus-visible),
+.atlas-textarea:where(:focus, :focus-visible) {
+  outline: none;
+  background: var(--atlas-input-bg);
+  border-color: var(--atlas-border-strong);
+  box-shadow: none;
+}
+
+.atlas-input:where(:disabled),
+.atlas-select:where(:disabled),
+.atlas-textarea:where(:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.atlas-input:where([aria-invalid="true"]),
+.atlas-textarea:where([aria-invalid="true"]) {
+  border-color: color-mix(in srgb, var(--atlas-danger) 55%, transparent);
+}
+
+/* 多行文本域保持柔和圆角，不拉成胶囊椭圆。 */
+textarea.atlas-input,
+.atlas-textarea {
+  height: auto;
+  min-height: 76px;
+  padding: 10px 14px;
+  border-radius: var(--atlas-radius-lg, 14px);
+}
+
+/* Prefer AtlasSelect for dropdowns; neutralize leftover native selects. */
+select.atlas-select,
+select.atlas-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none;
+}
+
+.atlas-label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--atlas-fg-muted);
+}
+
+/* —— Cards & pages —— */
+.atlas-card {
+  background: var(--atlas-surface);
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--atlas-radius-lg);
+  box-shadow: var(--atlas-shadow-sm);
+  padding: 1.5rem;
+}
+
+.atlas-page {
+  min-height: 100%;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.atlas-page-inner {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.atlas-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.atlas-page-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.atlas-section {
+  margin-top: 1.5rem;
+}
+
+.atlas-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--atlas-fg);
+}
+
+.atlas-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--atlas-fg-muted);
+}
+
+.atlas-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--atlas-radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--atlas-accent-muted);
+  color: var(--atlas-accent);
+}
+
+/* Shiki dual themes for code preview (github-light / github-dark). */
+.code-shiki .shiki,
+.code-shiki .shiki span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+[data-theme="dark"] .code-shiki .shiki,
+[data-theme="dark"] .code-shiki .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* 圆角勾选框：替代原生 checkbox 的直角外观 */
+.atlas-check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid var(--atlas-border-strong, var(--atlas-border));
+  border-radius: 5px;
+  background: var(--atlas-surface) center / 11px 11px no-repeat;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.atlas-check:hover:not(:disabled) {
+  border-color: var(--atlas-accent);
+}
+.atlas-check:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--atlas-accent-muted);
+}
+.atlas-check:checked,
+.atlas-check:indeterminate {
+  border-color: var(--atlas-accent);
+  background-color: var(--atlas-accent);
+}
+.atlas-check:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.atlas-check:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.atlas-check:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

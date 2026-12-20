@@ -1,0 +1,15 @@
+.venv
+venv
+__pycache__
+.pytest_cache
+.ruff_cache
+.git
+node_modules
+web/node_modules
+web/dist
+web/public/vendor/ketcher
+data
+output
+*.db
+*.log
+.env

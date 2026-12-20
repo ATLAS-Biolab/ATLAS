@@ -1,0 +1,312 @@
+/* Admin surfaces mapped from HeroUI v3 (@heroui/styles 3.2.0):
+   Card, TextField, Input secondary, Switch, Chip, Link, Separator.
+   Floating fills use --overlay-* so dark mode is not the page black. */
+
+.admin-shell .config-form > .atlas-card {
+  gap: 16px;
+}
+
+.admin-shell .atlas-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: visible;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 24px;
+  background: var(--overlay-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  color: var(--ink);
+}
+
+.admin-shell .atlas-card__header {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-shell .atlas-card__title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.admin-shell .atlas-card__description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.admin-shell .atlas-card__value {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.admin-shell .atlas-card__footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.admin-shell .atlas-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.admin-shell .atlas-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent);
+}
+
+.admin-shell .atlas-textfield {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-shell .atlas-textfield__label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-shell .atlas-label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.admin-shell .atlas-description {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.admin-shell .atlas-input,
+.admin-shell .atlas-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--overlay-hover);
+  color: var(--ink);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+  box-shadow: none;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.admin-shell .atlas-textarea {
+  min-height: 38px;
+  resize: vertical;
+}
+
+.admin-shell .atlas-input::placeholder,
+.admin-shell .atlas-textarea::placeholder {
+  color: var(--muted-2);
+}
+
+.admin-shell .atlas-input:hover:not(:focus):not(:disabled),
+.admin-shell .atlas-textarea:hover:not(:focus):not(:disabled) {
+  background: var(--menu-active);
+}
+
+.admin-shell .atlas-input:focus,
+.admin-shell .atlas-textarea:focus {
+  background: var(--overlay-hover);
+  box-shadow: 0 0 0 2px var(--blue-soft);
+}
+
+.admin-shell .atlas-input:disabled,
+.admin-shell .atlas-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-shell .atlas-textfield .atlas-select-root {
+  width: 100%;
+}
+
+.admin-shell .atlas-textfield .atlas-select-root .atlas-select-trigger {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--overlay-hover);
+  box-shadow: none;
+}
+
+.admin-shell .atlas-textfield .atlas-select-root .atlas-select-trigger:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--menu-active);
+}
+
+.admin-shell .atlas-textfield .atlas-select-root .atlas-select-trigger:focus,
+.admin-shell .atlas-textfield .atlas-select-root .atlas-select-trigger:focus-visible,
+.admin-shell .atlas-textfield .atlas-select-root.open .atlas-select-trigger {
+  border-color: transparent;
+  background: var(--overlay-hover);
+  box-shadow: 0 0 0 2px var(--blue-soft);
+}
+
+.admin-shell .atlas-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.admin-shell .atlas-switch[data-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-shell .atlas-switch__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin-shell .atlas-switch__control {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 20px;
+  border-radius: 12px;
+  background: var(--menu-active);
+  transition: background-color 250ms ease;
+}
+
+.admin-shell .atlas-switch__control[data-selected="true"] {
+  background: var(--blue);
+}
+
+.admin-shell .atlas-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 16px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 1px rgba(0, 0, 0, 0.3),
+    0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: left 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.admin-shell .atlas-switch__control[data-selected="true"] .atlas-switch__thumb {
+  left: calc(100% - 24px);
+}
+
+.admin-shell .atlas-switch__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.admin-shell .atlas-switch__label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.admin-shell .atlas-switch > .atlas-description {
+  padding-inline-start: 52px;
+}
+
+.admin-shell .atlas-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  border-radius: 16px;
+  padding: 2px 8px;
+  background: var(--overlay-hover);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.admin-shell .atlas-chip--accent {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.admin-shell .atlas-chip--success {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.admin-shell .atlas-chip--warning {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.admin-shell .secret-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-shell .secret-row .atlas-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-shell .secret-clear {
+  flex: none;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--overlay-hover);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.admin-shell .secret-clear:hover:not(:disabled) {
+  background: var(--menu-active);
+}
+
+.admin-shell .secret-clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

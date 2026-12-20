@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/resources/resource_binding_create.schema.json",
+  "title": "ResourceBindingCreate",
+  "type": "object",
+  "required": ["kind", "name", "slug", "scope", "config"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "$ref": "resource_kind.schema.json" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "scope": { "$ref": "workspace_scope.schema.json" },
+    "enabled": { "type": "boolean", "default": true },
+    "config": { "$ref": "resource_binding_config.schema.json" },
+    "credentials_ref": {
+      "type": ["string", "null"],
+      "description": "Opaque encrypted credentials reference"
+    },
+    "credentials": { "$ref": "resource_credentials.schema.json" }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/sessions/review.request.schema.json",
+  "title": "SessionReviewRequest",
+  "description": "POST /api/sessions/{source_session_id}/review request. message_id must be the source's latest complete final answer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "message_id"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "pattern": "^msg_[0-9a-f]{12}$",
+      "minLength": 16,
+      "maxLength": 16
+    }
+  }
+}

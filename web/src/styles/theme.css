@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+  /* 系统字体栈：不加载第三方字体；与 design/tokens.css 的 --sans/--mono 保持一致。 */
+  --atlas-font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --atlas-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --atlas-bg: #f4f6f9;
+  --atlas-bg-elevated: #ffffff;
+  --atlas-bg-muted: #eef1f6;
+  --atlas-surface: #ffffff;
+  --atlas-surface-hover: #f8fafc;
+  --atlas-fg: #0f172a;
+  --atlas-fg-muted: #64748b;
+  --atlas-fg-subtle: #94a3b8;
+  --atlas-border: #e2e8f0;
+  --atlas-border-strong: #cbd5e1;
+
+  --atlas-accent: #0d9488;
+  --atlas-accent-hover: #0f766e;
+  --atlas-accent-muted: #ccfbf1;
+  --atlas-accent-fg: #ffffff;
+
+  --atlas-success: #059669;
+  --atlas-warning: #d97706;
+  --atlas-danger: #dc2626;
+
+  --atlas-input-bg: #ffffff;
+  --atlas-code-bg: #f1f5f9;
+  --atlas-overlay: rgb(15 23 42 / 0.45);
+
+  --atlas-radius-sm: 8px;
+  --atlas-radius-md: 12px;
+  --atlas-radius-lg: 16px;
+  --atlas-radius-full: 999px;
+
+  --atlas-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --atlas-shadow-md: 0 8px 24px rgb(15 23 42 / 0.08);
+  --atlas-shadow-lg: 0 20px 48px rgb(15 23 42 / 0.12);
+
+  --atlas-topbar-height: 3.25rem;
+  --atlas-blur: blur(12px);
+
+  --atlas-msg-user: #e0f2fe;
+  --atlas-msg-assistant: #ffffff;
+  --atlas-msg-subagent: #f5f3ff;
+  --atlas-msg-error: #fef2f2;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --atlas-bg: #181818;
+  --atlas-bg-elevated: #1e1e1e;
+  --atlas-bg-muted: #1e1e1e;
+  --atlas-surface: #1e1e1e;
+  --atlas-surface-hover: #262626;
+  --atlas-fg: #e8edf5;
+  --atlas-fg-muted: #94a3b8;
+  --atlas-fg-subtle: #64748b;
+  --atlas-border: #2a2a2a;
+  --atlas-border-strong: #404040;
+
+  --atlas-accent: #2dd4bf;
+  --atlas-accent-hover: #5eead4;
+  --atlas-accent-muted: rgb(45 212 191 / 0.12);
+  --atlas-accent-fg: #042f2e;
+
+  --atlas-success: #34d399;
+  --atlas-warning: #fbbf24;
+  --atlas-danger: #f87171;
+
+  --atlas-input-bg: #262626;
+  --atlas-code-bg: #262626;
+  --atlas-overlay: rgb(0 0 0 / 0.65);
+
+  --atlas-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --atlas-shadow-md: 0 8px 28px rgb(0 0 0 / 0.4);
+  --atlas-shadow-lg: 0 24px 56px rgb(0 0 0 / 0.5);
+
+  --atlas-msg-user: rgb(14 116 144 / 0.22);
+  --atlas-msg-assistant: #1e1e1e;
+  --atlas-msg-subagent: rgb(99 102 241 / 0.14);
+  --atlas-msg-error: rgb(220 38 38 / 0.12);
+}

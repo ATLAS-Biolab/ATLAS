@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/sessions/fork.response.schema.json",
+  "title": "SessionForkResponse",
+  "description": "201 requires created=true; an idempotent 200 replay requires created=false.",
+  "$defs": {
+    "ForkOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_session_id",
+        "source_message_id",
+        "source_message_index"
+      ],
+      "properties": {
+        "source_session_id": {
+          "type": "string",
+          "pattern": "^web_[0-9a-f]{12}$",
+          "minLength": 16,
+          "maxLength": 16
+        },
+        "source_message_id": {
+          "type": "string",
+          "pattern": "^msg_[0-9a-f]{12}$",
+          "minLength": 16,
+          "maxLength": 16
+        },
+        "source_message_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session",
+    "created"
+  ],
+  "properties": {
+    "created": {
+      "type": "boolean"
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "user_id",
+        "project_id",
+        "title",
+        "is_active",
+        "created_at",
+        "updated_at",
+        "fork_origin"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^web_[0-9a-f]{12}$",
+          "minLength": 16,
+          "maxLength": 16
+        },
+        "user_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fork_origin": {
+          "$ref": "#/$defs/ForkOrigin"
+        }
+      }
+    }
+  }
+}

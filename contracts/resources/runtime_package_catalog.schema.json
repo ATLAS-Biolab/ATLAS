@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/resources/runtime_package_catalog.schema.json",
+  "title": "RuntimePackageCatalog",
+  "description": "Configured sandbox software catalog for GET /api/resources/runtime-packages; not a live container health probe.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["groups", "categories", "items"],
+  "properties": {
+    "groups": { "type": "array", "items": { "$ref": "#/$defs/group" } },
+    "categories": { "type": "array", "items": { "$ref": "#/$defs/group" } },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "display_name", "group", "category", "summary", "doc_url"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "display_name": { "type": "string", "minLength": 1 },
+          "group": { "type": "string", "minLength": 1 },
+          "category": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "doc_url": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

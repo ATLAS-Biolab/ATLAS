@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/types/item_completed.schema.json",
+  "title": "item.completed payload",
+  "type": "object",
+  "required": ["item"],
+  "additionalProperties": false,
+  "properties": {
+    "item": { "$ref": "#/$defs/display_message" }
+  },
+  "$defs": {
+    "display_message": {
+      "type": "object",
+      "required": ["id", "session_id", "message_type", "display_content"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "session_id": { "type": "string", "minLength": 1 },
+        "message_type": { "type": "string", "minLength": 1 },
+        "display_content": { "type": "string" },
+        "display_style": { "type": "string" },
+        "is_error": { "type": "boolean" },
+        "message_index": { "type": "integer" },
+        "data": { "type": "object" },
+        "tool_call_id": { "type": ["string", "null"] },
+        "tool_name": { "type": ["string", "null"] },
+        "agent_id": { "type": ["string", "null"] },
+        "run_id": { "type": ["string", "null"] },
+        "created_at": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

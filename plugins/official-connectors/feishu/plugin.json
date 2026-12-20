@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "id": "feishu",
+  "name": "Feishu",
+  "name_zh": "飞书",
+  "version": "0.4.0",
+  "description": "Feishu personal connector covering Document Library, Wiki, Cloud Docs (read/Markdown write), Drive files, Bitable, Sheets, Minutes, Calendar, Tasks, IM, and Mail.",
+  "description_zh": "飞书个人连接器，支持我的文档库、知识库、云文档（读取与 Markdown 写入）、云空间文件、多维表格、电子表格，以及妙记、日历、任务、消息与邮件。",
+  "skills": "./skills/",
+  "icon": "./icon.png",
+  "auth": {
+    "scope": "user",
+    "method": "oauth"
+  },
+  "oauth": {
+    "flow": "device_code",
+    "device_authorization_url": "https://accounts.feishu.cn/oauth/v1/device_authorization",
+    "token_url": "https://open.feishu.cn/open-apis/authen/v2/oauth/token",
+    "scopes": [
+      "offline_access",
+      "drive:drive:readonly",
+      "docx:document",
+      "wiki:wiki:readonly",
+      "search:docs:read"
+    ],
+    "optional_scopes": [
+      "drive:drive",
+      "drive:file:download",
+      "drive:file:upload",
+      "docs:document.content:read",
+      "docs:document.comment:read",
+      "docs:document.comment:create",
+      "wiki:wiki",
+      "bitable:app",
+      "bitable:app:readonly",
+      "base:app:read",
+      "base:table:read",
+      "base:record:read",
+      "base:record:create",
+      "base:record:update",
+      "sheets:spreadsheet",
+      "sheets:spreadsheet:readonly",
+      "minutes:minutes:readonly",
+      "minutes:minutes.transcript:export",
+      "calendar:calendar",
+      "calendar:calendar:readonly",
+      "task:task:read",
+      "task:task:write",
+      "im:chat:readonly",
+      "im:message",
+      "im:message:readonly",
+      "im:message.send_as_user",
+      "im:message.p2p_msg:get_as_user",
+      "im:message.group_msg:get_as_user",
+      "docx:document.block:convert",
+      "mail:user_mailbox.message:readonly",
+      "mail:user_mailbox.message.body:read",
+      "mail:user_mailbox.message.subject:read"
+    ],
+    "scope_discovery": {
+      "token_url": "https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal",
+      "request_fields": {
+        "app_id": "client_id",
+        "app_secret": "client_secret"
+      },
+      "token_field": "tenant_access_token",
+      "scopes_url": "https://open.feishu.cn/open-apis/application/v6/scopes",
+      "scope_type": "user",
+      "include_all": true,
+      "items_field": "scopes",
+      "name_field": "scope_name",
+      "status_field": "grant_status",
+      "granted_status": 1,
+      "type_field": "scope_type"
+    },
+    "response_envelope": {
+      "code_field": "code",
+      "ok_code": 0,
+      "message_field": "msg",
+      "data_field": "data"
+    },
+    "reauth_error_codes": [20003, 20026, 20037, 20038, 20064, 20071, 20073],
+    "token_request_format": "json",
+    "client_auth_method": "body",
+    "client_scope": "user"
+  },
+  "examples_zh": [
+    "列出我飞书文档库里的云文档并帮我读其中一篇",
+    "把这份分析报告以 Markdown 格式写入我的飞书文档库"
+  ],
+  "examples_en": [
+    "List the cloud docs in my Feishu Document Library and summarize one",
+    "Write this analysis report as a formatted Feishu cloud doc in my Document Library"
+  ],
+  "config": [
+    {
+      "key": "client_id",
+      "label": "App ID",
+      "label_zh": "App ID",
+      "secret": false,
+      "required": true,
+      "placeholder": "cli_…",
+      "hint": "Create a custom app in Feishu Open Platform, copy the App ID and App Secret from Credentials & Basic Info, enable offline_access and the required user permissions (Docs, Wiki, Drive, Bitable, Sheets, Calendar, Tasks, IM, etc.) under Permissions & Scopes, and publish the app.",
+      "hint_zh": "请先在飞书开放平台创建企业自建应用，在「凭证与基础信息」中获取 App ID 与 App Secret，并在「权限管理 → 用户身份权限」中开通 offline_access 及所需业务权限（云文档、知识库、云空间、多维表格、表格、日历、任务、消息等）后发布应用。",
+      "setup_url": "https://open.feishu.cn/app"
+    },
+    {
+      "key": "client_secret",
+      "label": "App Secret",
+      "label_zh": "App Secret",
+      "secret": true,
+      "required": true,
+      "hint": "Create a custom app in Feishu Open Platform, copy the App ID and App Secret from Credentials & Basic Info, enable offline_access and the required user permissions (Docs, Wiki, Drive, Bitable, Sheets, Calendar, Tasks, IM, etc.) under Permissions & Scopes, and publish the app.",
+      "hint_zh": "请先在飞书开放平台创建企业自建应用，在「凭证与基础信息」中获取 App ID 与 App Secret，并在「权限管理 → 用户身份权限」中开通 offline_access 及所需业务权限（云文档、知识库、云空间、多维表格、表格、日历、任务、消息等）后发布应用。",
+      "setup_url": "https://open.feishu.cn/app"
+    }
+  ],
+  "credential_bindings": [
+    {
+      "key": "access_token",
+      "env": "FEISHU_ACCESS_TOKEN",
+      "hosts": [
+        "open.feishu.cn",
+        "open.larksuite.com"
+      ],
+      "headers": [
+        "authorization"
+      ]
+    }
+  ]
+}

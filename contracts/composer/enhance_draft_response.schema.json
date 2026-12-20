@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "DraftTextUpdate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "DraftTextUpdate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "draft_revision": {
+      "minimum": 0,
+      "title": "Draft Revision",
+      "type": "integer"
+    },
+    "updates": {
+      "items": {
+        "$ref": "#/$defs/DraftTextUpdate"
+      },
+      "title": "Updates",
+      "type": "array"
+    }
+  },
+  "required": [
+    "draft_revision",
+    "updates"
+  ],
+  "title": "DraftEnhancementResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/composer/enhance_draft_response.schema.json"
+}

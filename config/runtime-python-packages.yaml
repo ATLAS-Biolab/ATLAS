@@ -1,0 +1,135 @@
+# ATLAS runtime Python package catalog (single source of truth).
+#
+# Every package listed here MUST stay pinned to the exact version resolved in
+# `deploy/sandbox/requirements.lock` and baked into `deploy/sandbox/Dockerfile`.
+# Direct runtime `pip install` inside user sandbox containers is disabled by policy
+# (containers use `bridge` by default; set ATLAS_SANDBOX_NETWORK_MODE=none for offline isolation).
+#
+# To regenerate `deploy/sandbox/requirements.lock` after updating pins below:
+#   uv pip compile --no-config --python-version 3.13 --universal --no-header \
+#     --no-annotate --output-file deploy/sandbox/requirements.lock <(python -c \
+#     "import yaml; d=yaml.safe_load(open('config/runtime-python-packages.yaml')); \
+#      print('\n'.join(p['pip'] for p in d['packages']))")
+
+version: 1
+policy:
+  no_pip_install: true
+  image: atlas-sandbox:latest
+  hpc_for:
+    - deep_learning
+    - large_model_inference
+    - heavy_simulation
+  note: >
+    The ATLAS CPU research sandbox (atlas-sandbox:latest) ships a compact,
+    permissive-licensed Python stack (plus Node.js 22) for general numerical
+    computing, tabular analysis, statistics, plotting, and Excel I/O. Call
+    `package_list` before writing scripts. Do NOT run `pip install` inside the
+    sandbox (disabled by policy; default network mode is `bridge`, configurable
+    to `none`). Extend `deploy/sandbox/Dockerfile` and regenerate
+    `deploy/sandbox/requirements.lock` when adding packages.
+
+groups:
+  A:
+    title: Numerical and tabular computing
+  B:
+    title: Plotting and visualization
+  F:
+    title: Spreadsheets and file I/O
+  G:
+    title: Statistics and classical ML
+
+categories:
+  numerical:
+    title: 数值计算
+  tabular:
+    title: 表格数据处理
+  visualization:
+    title: 绘图与可视化
+  statistics:
+    title: 统计与机器学习
+  documents:
+    title: 文档读写与报告
+
+packages:
+  - name: numpy
+    pip: numpy==2.5.5
+    group: A
+    install: sandbox_pip
+    purpose: N-dimensional numerical arrays and linear algebra foundations
+  - name: pandas
+    pip: pandas==3.1.2
+    group: A
+    install: sandbox_pip
+    purpose: Tabular data frames; CSV/TSV/Parquet-style grouping and aggregation
+  - name: scipy
+    pip: scipy==1.18.1
+    group: A
+    install: sandbox_pip
+    purpose: Scientific computing, statistics, optimization, and interpolation
+  - name: matplotlib
+    pip: matplotlib==3.11.2
+    group: B
+    install: sandbox_pip
+    purpose: 2D scientific plotting and headless figure export (Agg backend)
+  - name: openpyxl
+    pip: openpyxl==3.1.5
+    group: F
+    install: sandbox_pip
+    purpose: Read and write Excel (.xlsx) workbooks
+  - name: pyyaml
+    pip: PyYAML==6.0.5
+    group: F
+    install: sandbox_pip
+    purpose: Parse YAML frontmatter and structured configuration files (required by skill-creator validator)
+  - name: scikit-learn
+    pip: scikit-learn==1.10.0
+    group: G
+    install: sandbox_pip
+    purpose: Classical machine learning, preprocessing, splits, and evaluation metrics
+  - name: statsmodels
+    pip: statsmodels==0.15.0
+    group: G
+    install: sandbox_pip
+    purpose: Statistical models, regression, and hypothesis testing
+
+presentations:
+  numpy:
+    category: numerical
+    display_name: NumPy
+    summary: 科学计算基础数组库，提供向量、矩阵与数值运算。
+    doc_url: https://numpy.org/doc/
+  pandas:
+    category: tabular
+    display_name: Pandas
+    summary: 表格数据分析库，用于 CSV/TSV 清洗、分组统计与透视整理。
+    doc_url: https://pandas.pydata.org/docs/
+  scipy:
+    category: numerical
+    display_name: SciPy
+    summary: 构建于 NumPy 之上的科学计算库，覆盖统计、插值、优化与线性代数。
+    doc_url: https://docs.scipy.org/doc/scipy/
+  matplotlib:
+    category: visualization
+    display_name: Matplotlib
+    summary: 通用二维绘图库，默认无头 Agg 后端用于导出 PNG/SVG 等图表。
+    doc_url: https://matplotlib.org/stable/
+  openpyxl:
+    category: documents
+    display_name: OpenPyXL
+    summary: 读写 Excel（.xlsx）工作簿。
+    doc_url: https://openpyxl.readthedocs.io/
+  pyyaml:
+    category: documents
+    display_name: PyYAML
+    summary: 解析与序列化 YAML 文件及技能 frontmatter（内置技能校验脚本依赖）。
+    doc_url: https://pyyaml.org/wiki/PyYAMLDocumentation
+  scikit-learn:
+    category: statistics
+    display_name: Scikit-learn
+    summary: 经典机器学习库，覆盖预处理、分类、回归、聚类与交叉验证。
+    doc_url: https://scikit-learn.org/stable/
+  statsmodels:
+    category: statistics
+    display_name: Statsmodels
+    summary: 统计建模、线性/广义线性回归与假设检验库。
+    doc_url: https://www.statsmodels.org/

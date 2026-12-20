@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72" fill="none" role="img" aria-labelledby="title">
+  <title id="title">图片文件图标设计预览</title>
+  <defs>
+    <linearGradient id="frame" x1="7" y1="13" x2="54" y2="67" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCFBFF"/>
+      <stop offset="1" stop-color="#E9E5FA"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="11" y1="34" x2="51" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C6BEF2"/>
+      <stop offset="1" stop-color="#A69CE3"/>
+    </linearGradient>
+    <linearGradient id="foreground" x1="12" y1="43" x2="52" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A9A6E9"/>
+      <stop offset="1" stop-color="#7F8BD6"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="translate(37 24) rotate(55) scale(11)">
+      <stop stop-color="#F7F3FF"/>
+      <stop offset="1" stop-color="#C9BDF0"/>
+    </radialGradient>
+    <clipPath id="photo"><rect x="4" y="12" width="51" height="56" rx="8"/></clipPath>
+    <filter id="shadow" x="-20%" y="-15%" width="145%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#8889C9" flood-opacity=".13"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <rect x="12" y="4" width="47" height="57" rx="8" fill="#F5F2FF" stroke="#C5BCEB" stroke-width="1.8"/>
+    <rect x="4" y="12" width="51" height="56" rx="8" fill="url(#frame)"/>
+    <g clip-path="url(#photo)">
+      <circle cx="39" cy="27" r="6.5" fill="url(#sun)"/>
+      <path d="M4 54 20.5 36.5a3 3 0 0 1 4.3 0L55 66v8H4Z" fill="url(#ridge)"/>
+      <path d="m4 64 23-20.5a3.3 3.3 0 0 1 4.4.1L55 63.5V72H4Z" fill="url(#foreground)"/>
+      <path d="m7 60 15.1-16M31 48l9.5 8" stroke="#F7F5FF" stroke-opacity=".33" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M11 16h26" stroke="white" stroke-opacity=".72" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <rect x="4" y="12" width="51" height="56" rx="8" stroke="#A99EDE" stroke-width="1.8"/>
+  </g>
+</svg>

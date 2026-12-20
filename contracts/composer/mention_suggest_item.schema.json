@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/composer/mention_suggest_item.schema.json",
+  "title": "MentionSuggestItem",
+  "type": "object",
+  "required": ["kind", "id", "label"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": ["workspace_path", "resource", "agent_profile"]
+    },
+    "id": { "type": "string", "minLength": 1 },
+    "label": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "description": { "type": "string" },
+    "enabled": { "type": "boolean" },
+    "scope_type": {
+      "type": "string",
+      "enum": ["user", "public"]
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["local", "system"]
+    },
+    "resource_kind": {
+      "type": "string",
+      "enum": [
+        "mcp_server",
+        "database",
+        "http_api",
+        "workspace_path",
+        "skill",
+        "plugin",
+        "agent_profile",
+        "team_profile",
+        "cloud_service",
+        "software_package"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "health_status": {
+      "type": "string",
+      "enum": ["unknown", "ok", "degraded", "error"]
+    },
+    "is_dir": {
+      "type": "boolean",
+      "description": "workspace_path 为目录时为 true，回车进入该目录而不是引用"
+    },
+    "icon_url": {
+      "type": "string",
+      "description": "Optional plugin-pack icon URL; never injected into LLM context"
+    }
+  }
+}

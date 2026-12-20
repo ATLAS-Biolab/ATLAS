@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "id": "ima",
+  "name": "ima",
+  "name_zh": "ima",
+  "version": "0.1.1",
+  "description": "Tencent's AI knowledge assistant for searching knowledge bases, managing notes, and uploading files.",
+  "description_zh": "腾讯 AI 知识管家，支持知识库检索、笔记读写与文件上传。",
+  "skills": "./skills/",
+  "icon": "./icon.svg",
+  "auth": {
+    "scope": "user",
+    "method": "api_key"
+  },
+  "examples_zh": [
+    "在 ima 里找包含周会的笔记",
+    "将这份总结保存到我的 ima 笔记"
+  ],
+  "config": [
+    {
+      "key": "client_id",
+      "label": "Client ID",
+      "label_zh": "Client ID",
+      "secret": true,
+      "required": true,
+      "hint": "Download the ima client, click your avatar, open Claw settings, and copy the API key.",
+      "hint_zh": "需下载 ima 客户端 → 点击头像 → Claw 配置 → 获取 API KEY",
+      "setup_url": "https://ima.qq.com/agent-interface"
+    },
+    {
+      "key": "api_key",
+      "label": "API Key",
+      "label_zh": "API Key",
+      "secret": true,
+      "required": true,
+      "hint": "Download the ima client, click your avatar, open Claw settings, and copy the API key.",
+      "hint_zh": "需下载 ima 客户端 → 点击头像 → Claw 配置 → 获取 API KEY",
+      "setup_url": "https://ima.qq.com/agent-interface"
+    }
+  ],
+  "credential_bindings": [
+    {
+      "key": "client_id",
+      "env": "IMA_OPENAPI_CLIENTID",
+      "hosts": [
+        "ima.qq.com"
+      ],
+      "headers": [
+        "ima-openapi-clientid"
+      ]
+    },
+    {
+      "key": "api_key",
+      "env": "IMA_OPENAPI_APIKEY",
+      "hosts": [
+        "ima.qq.com"
+      ],
+      "headers": [
+        "ima-openapi-apikey"
+      ]
+    }
+  ]
+}

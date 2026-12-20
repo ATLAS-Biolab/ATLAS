@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/types/notice.schema.json",
+  "title": "notice payload",
+  "description": "Non-fatal session warning/info or platform notification toast; never mutates run querying state.",
+  "type": "object",
+  "required": ["level", "message"],
+  "additionalProperties": false,
+  "properties": {
+    "level": {
+      "type": "string",
+      "enum": ["info", "warning", "error"]
+    },
+    "code": { "type": ["string", "null"] },
+    "title": { "type": ["string", "null"] },
+    "message": { "type": "string" },
+    "details": { "type": ["object", "null"] },
+    "notification_id": { "type": ["string", "null"] }
+  }
+}

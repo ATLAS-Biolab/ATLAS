@@ -1,0 +1,26 @@
+# 生图目录（与 config/llm.catalog.yaml 分离）。
+# kind 是协议（怎么调），provider_id 是厂商（凭证/用量归属）。
+# 聊天选模型器只读 LLM 目录，不会出现这里的条目。
+providers:
+  - id: doubao
+    display_name: Doubao (Volcengine Ark)
+    kind: openai_images
+    # 与 LLM 豆包共用 ATLAS_LLM_DOUBAO_API_KEY / ATLAS_LLM_DOUBAO_BASE_URL。
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    enabled: true
+
+models:
+  - id: doubao-seedream-5-5-261028
+    provider_id: doubao
+    display_name: Doubao-Seedream-5.5
+    sizes: [1K, 1.5K, 2K]
+    default_size: 2K
+    output_formats: [png, jpeg]
+    default_output_format: png
+    supports_reference_images: true
+    max_reference_images: 10
+    enabled: true
+    # 矩形优先写进提示词坐标；涂抹无法用坐标表达时改发白底线稿。没有 mask 字段。
+    region_edit:
+      encodings: [prompt_coordinates, sketch_reference]
+      coordinate_format: bbox_tag_999

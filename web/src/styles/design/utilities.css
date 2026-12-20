@@ -1,0 +1,169 @@
+/* ============================================================
+   ATLAS · Design Utilities
+   Icon sizing, flex helpers, logo mark, focus ring, transitions.
+   Reset / scrollbars / body live in global.css (not duplicated).
+   ============================================================ */
+
+::selection {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+::-moz-selection {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+/* accessible focus — keyboard only */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: var(--r-xs);
+}
+
+/* router view transition */
+.view-enter-active {
+  transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease-out);
+}
+.view-leave-active {
+  transition: opacity var(--dur-1) var(--ease);
+}
+.view-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.view-leave-to {
+  opacity: 0;
+}
+
+/* layout helpers ------------------------------------------------ */
+.mono {
+  font-family: var(--mono);
+  font-feature-settings: "tnum" 1;
+}
+.muted {
+  color: var(--muted);
+}
+.row {
+  display: flex;
+  align-items: center;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+}
+.gap-2 { gap: 2px; }
+.gap-4 { gap: 4px; }
+.gap-6 { gap: 6px; }
+.gap-8 { gap: 8px; }
+.gap-10 { gap: 10px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.gap-20 { gap: 20px; }
+.gap-24 { gap: 24px; }
+.grow { flex: 1; }
+.spacer { flex: 1; }
+.nowrap { white-space: nowrap; }
+
+/* svg icons inherit currentColor ------------------------------- */
+.ico {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ico.xs {
+  width: 14px;
+  height: 14px;
+}
+.ico.sm {
+  width: 16px;
+  height: 16px;
+}
+.ico.lg {
+  width: 24px;
+  height: 24px;
+}
+.ico.fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ATLAS logo mark (agent identity) ----------------------------- */
+.logo-mk {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: -0.5px;
+}
+.logo-mk.sm {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+.logo-mk.blue {
+  background: var(--blue);
+}
+
+/* Capsule search (plugin-services as the shared control) ------ */
+.atlas-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.atlas-search:focus-within {
+  border-color: var(--line-strong, var(--line));
+}
+.atlas-search .ico {
+  flex: none;
+  color: var(--muted);
+}
+.atlas-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  box-shadow: none;
+}
+.atlas-search input::placeholder {
+  color: var(--muted);
+}
+.atlas-search input:focus,
+.atlas-search input:focus-visible {
+  outline: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.atlas-search input::-webkit-search-decoration,
+.atlas-search input::-webkit-search-cancel-button,
+.atlas-search input::-webkit-search-results-button,
+.atlas-search input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}

@@ -1,0 +1,26 @@
+# 个人助手专属工具。只在助手线程注册；助手委托的 worker 只拿只读工具。
+tools:
+  - name: project_list
+    impl: core.tools.builtin.assistant_tools:ProjectListTool
+    category: assistant
+  - name: project_overview
+    impl: core.tools.builtin.assistant_tools:ProjectOverviewTool
+    category: assistant
+  - name: session_turns
+    impl: core.tools.builtin.assistant_tools:SessionTurnsTool
+    category: assistant
+  - name: turn_read
+    impl: core.tools.builtin.assistant_tools:TurnReadTool
+    category: assistant
+  - name: project_files
+    impl: core.tools.builtin.assistant_tools:ProjectFilesTool
+    category: assistant
+  - name: project_create
+    impl: core.tools.builtin.assistant_tools:ProjectCreateTool
+    category: assistant
+  - name: project_dispatch
+    impl: core.tools.builtin.assistant_tools:ProjectDispatchTool
+    category: assistant
+  - name: dream_loops
+    impl: core.tools.builtin.assistant_tools:DreamLoopsTool
+    category: assistant

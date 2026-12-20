@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/envelope.schema.json",
+  "title": "StreamEvent",
+  "description": "Single transport-agnostic server-to-client event envelope (SSE data JSON / WS text frame).",
+  "type": "object",
+  "required": [
+    "seq",
+    "event_id",
+    "type",
+    "timestamp",
+    "session_id",
+    "root_session_id",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Strictly monotonic per-stream sequence number (maps to SSE `id:`). 0 for non-sequenced control events."
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^evt_[a-zA-Z0-9_-]{6,}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "stream.snapshot",
+        "item.started",
+        "item.delta",
+        "item.completed",
+        "run.state",
+        "turn.replaced",
+        "session.updated",
+        "notice",
+        "permission.updated",
+        "activity.seen",
+        "auth.revoked"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Owning session id (main chat_id, subagent web_sub_*, or empty string for account/global events)."
+    },
+    "root_session_id": {
+      "type": "string",
+      "description": "Top-level parent session id (equals session_id for main session events)."
+    },
+    "run_id": {
+      "type": ["string", "null"]
+    },
+    "parent_tool_call_id": {
+      "type": ["string", "null"],
+      "description": "Present on sub-agent events to link them to the parent delegate tool_call_id."
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

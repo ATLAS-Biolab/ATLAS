@@ -1,0 +1,267 @@
+/* ============================================================
+   ATLAS · Design Tokens
+   Monochrome neutral scale + single blue accent. 4px spacing grid.
+
+   Single source of truth for the visual palette (--bg, --ink, --blue, …).
+   Bridges legacy --atlas-* variables so existing components stay compatible.
+   ============================================================ */
+
+:root {
+  /* ---- surfaces (neutral elevation scale) ---- */
+  /* Portal / shared soft neutrals — panel CNC chassis overrides under .panel-workspace-shell */
+  --bg: #ffffff;
+  --bg-soft: #f7f8fa;
+  --surface: #fbfbfc;
+  --surface-2: #f2f3f6;
+  --surface-3: #e8eaef;
+  /* Faint neutral fill for title rows and borderless cards — off the blue-tinted scale. */
+  --fill-faint: #f9f9f9;
+  /* Floating feedback (toast, dialog, menu, upload) sits above the page. */
+  --overlay-bg: #ffffff;
+  --overlay-hover: var(--surface-2);
+  --overlay-line: transparent;
+  --menu-bg: var(--overlay-bg);
+  --menu-hover: var(--overlay-hover);
+  --menu-active: var(--surface-3);
+  --menu-line: var(--overlay-line);
+
+  /* ---- markdown preview thin scrollbars (fills reuse --surface-2) ---- */
+  --md-scroll-thumb: rgba(0, 0, 0, 0.18);
+  --md-scroll-thumb-hover: rgba(0, 0, 0, 0.3);
+
+  /* ---- markdown prose (14px reading scale) ---- */
+  --md-fs: 14px;
+  --md-lh: 24px;
+  --md-h1-fs: 21px;
+  --md-h1-lh: 30px;
+  --md-h2-fs: 19px;
+  --md-h2-lh: 28px;
+  --md-h3-fs: 18px;
+  --md-h3-lh: 26px;
+  --md-table-fs: 13px;
+  --md-table-lh: 22px;
+  --md-inline-code-bg: #fafafa;
+  --md-code-block-bg: #f9fafb;
+  --md-code-banner-bg: #f9fafb;
+  --md-hairline: rgba(11, 12, 14, 0.1);
+  --md-hairline-strong: rgba(11, 12, 14, 0.12);
+
+  /* ---- ink (text scale) ---- */
+  --ink: #0b0c0e;
+  --ink-2: #3a3d44;
+  --muted: #6b7079;
+  --muted-2: #9ba0a9;
+
+  /* ---- lines ---- */
+  --line: #ebecf0;
+  --line-2: #dfe1e6;
+  --line-strong: #c9ccd3;
+
+  /* ---- single accent (blue) ---- */
+  --blue: #2f5bea;
+  --ai-polish-blue: #4285f4;
+  --ai-polish-indigo: #6366f1;
+  --ai-polish-purple: #a855f7;
+  --blue-press: #2347c4;
+  --blue-soft: #eef2fe;
+  --blue-line: #c9d6fb;
+
+  /* ---- status (tiny dots / chips only) ---- */
+  --ok: #15915f;
+  --ok-soft: #e6f5ee;
+  --warn: #b07908;
+  --warn-soft: #fbf2df;
+  --err: #cf4034;
+  --err-soft: #fbe9e7;
+
+  /* ---- type ---- */
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* type scale */
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-30: 30px;
+
+  /* tracking (tight display headings) */
+  --track-tight: -0.018em;
+  --track-tighter: -0.03em;
+
+  /* ---- spacing scale (4px grid) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* ---- radius scale ---- */
+  --r-xs: 5px;
+  --r-sm: 7px;
+  --r: 10px;
+  --r-lg: 13px;
+  --r-xl: 18px;
+  --r-pill: 999px;
+
+  /* ---- elevation (subtle, layered) ---- */
+  --shadow-xs: 0 1px 2px rgba(11, 12, 14, 0.04);
+  --shadow-sm: 0 1px 2px rgba(11, 12, 14, 0.05), 0 1px 1px rgba(11, 12, 14, 0.03);
+  --shadow-md: 0 4px 12px -2px rgba(11, 12, 14, 0.08), 0 2px 4px -2px rgba(11, 12, 14, 0.05);
+  --shadow-lg: 0 16px 40px -8px rgba(11, 12, 14, 0.16), 0 4px 12px -4px rgba(11, 12, 14, 0.08);
+  --ring: 0 0 0 3px var(--blue-soft);
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 110ms;
+  --dur-2: 160ms;
+  --dur-3: 220ms;
+
+  /* ---- layout ---- */
+  --nav-w: 220px;
+  --nav-w-collapsed: 64px;
+  --h-top: 60px;
+  --pane-head-h: 44px;
+
+  /* Composer pill — lifted off the page in dark mode. */
+  --composer-bg: var(--bg);
+}
+
+/* ============================================================
+   Dark palette — neutral + single blue accent; driven by [data-theme="dark"].
+   ============================================================ */
+[data-theme="dark"] {
+  --bg: #181818;
+  --bg-soft: #181818;
+  --surface: #1e1e1e;
+  --surface-2: #262626;
+  --surface-3: #303030;
+  --fill-faint: #202020;
+  --overlay-bg: #2e2e32;
+  --overlay-hover: #3c3c42;
+  --overlay-line: rgba(255, 255, 255, 0.14);
+  --menu-bg: var(--overlay-bg);
+  --menu-hover: var(--overlay-hover);
+  --menu-active: #4a4a52;
+  --menu-line: var(--overlay-line);
+
+  /* Fills track --surface-2; only the scrollbar thumb has to invert. */
+  --md-scroll-thumb: rgba(255, 255, 255, 0.25);
+  --md-scroll-thumb-hover: rgba(255, 255, 255, 0.4);
+  --md-inline-code-bg: #292929;
+  --md-code-block-bg: #151517;
+  --md-code-banner-bg: #2c2c2e;
+  --md-hairline: rgba(255, 255, 255, 0.12);
+  --md-hairline-strong: rgba(255, 255, 255, 0.16);
+
+  --ink: #e8edf5;
+  --ink-2: #c2cad8;
+  --muted: #94a3b8;
+  --muted-2: #64748b;
+
+  --line: #2a2a2a;
+  --line-2: #333333;
+  --line-strong: #404040;
+
+  --blue: #5b7bf5;
+  --ai-polish-blue: #60a5fa;
+  --ai-polish-indigo: #818cf8;
+  --ai-polish-purple: #c084fc;
+  --blue-press: #7d97f8;
+  --blue-soft: rgba(91, 123, 245, 0.16);
+  --blue-line: rgba(91, 123, 245, 0.4);
+
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --err: #f87171;
+  --err-soft: rgba(248, 113, 113, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.45), 0 2px 4px -2px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+  --ring: 0 0 0 3px var(--blue-soft);
+
+  --composer-bg: #2c2c2e;
+}
+
+/* ============================================================
+   Bridge: map legacy --atlas-* variables onto design tokens above.
+   Loaded after theme.css so these win in both light and dark.
+   ============================================================ */
+:root {
+  --atlas-font-sans: var(--sans);
+  --atlas-font-mono: var(--mono);
+
+  --atlas-bg: var(--bg-soft);
+  --atlas-bg-elevated: var(--bg);
+  --atlas-bg-muted: var(--surface-2);
+  --atlas-well: color-mix(in srgb, var(--bg) 55%, var(--surface-2));
+  --atlas-surface: var(--bg);
+  --atlas-surface-hover: var(--surface-2);
+  --atlas-fg: var(--ink);
+  --atlas-fg-muted: var(--muted);
+  --atlas-fg-subtle: var(--muted-2);
+  --atlas-border: var(--line);
+  --atlas-border-strong: var(--line-strong);
+
+  --atlas-accent: var(--blue);
+  --atlas-accent-hover: var(--blue-press);
+  --atlas-accent-muted: var(--blue-soft);
+  --atlas-accent-fg: #ffffff;
+
+  --atlas-success: var(--ok);
+  --atlas-warning: var(--warn);
+  --atlas-danger: var(--err);
+
+  --atlas-input-bg: var(--bg);
+  --atlas-code-bg: var(--surface-2);
+
+  --atlas-radius-sm: var(--r-sm);
+  --atlas-radius-md: var(--r);
+  --atlas-radius-lg: var(--r-lg);
+  --atlas-radius-full: var(--r-pill);
+
+  --atlas-shadow-sm: var(--shadow-sm);
+  --atlas-shadow-md: var(--shadow-md);
+  --atlas-shadow-lg: var(--shadow-lg);
+
+  --atlas-topbar-height: var(--h-top);
+
+  --atlas-msg-user: var(--blue-soft);
+  --atlas-msg-assistant: var(--bg);
+  --atlas-msg-error: var(--err-soft);
+}
+
+/* Panel mode only: cooler CNC chassis (does not affect portal / bench). */
+.panel-workspace-shell {
+  --bg-soft: #e4e8f0;
+  --surface: #f5f7fa;
+  --surface-2: #d8dde7;
+  --surface-3: #c8ced9;
+  --atlas-bg: var(--bg-soft);
+  --atlas-bg-muted: var(--surface-2);
+  --atlas-well: color-mix(in srgb, var(--bg) 42%, var(--surface-2));
+  --atlas-surface-hover: var(--surface);
+}
+
+[data-theme="dark"] .panel-workspace-shell {
+  --bg-soft: #181818;
+  --surface: #1e1e1e;
+  --surface-2: #262626;
+  --surface-3: #303030;
+  --atlas-bg: var(--bg-soft);
+  --atlas-bg-muted: var(--surface-2);
+  --atlas-well: color-mix(in srgb, var(--bg) 42%, var(--surface-2));
+  --atlas-surface-hover: var(--surface);
+}

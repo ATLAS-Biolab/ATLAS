@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provider_id", "model_ids", "stored", "updated_at"],
+  "properties": {
+    "provider_id": { "type": "string" },
+    "model_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+    "stored": { "const": true },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/sessions/queue_update.request.schema.json",
+  "title": "UpdateQueuedMessageRequest",
+  "type": "object",
+  "required": ["content"],
+  "additionalProperties": false,
+  "properties": {
+    "content": { "type": "string", "minLength": 1 }
+  }
+}

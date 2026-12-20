@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/types/item_delta.schema.json",
+  "title": "item.delta payload",
+  "type": "object",
+  "required": ["item_id", "channel", "delta"],
+  "additionalProperties": false,
+  "properties": {
+    "item_id": { "type": "string", "minLength": 1 },
+    "channel": {
+      "type": "string",
+      "enum": ["text", "reasoning"]
+    },
+    "delta": { "type": "string" },
+    "done": {
+      "type": "boolean",
+      "description": "True when this channel (e.g. reasoning or text) finished streaming for item_id."
+    }
+  }
+}

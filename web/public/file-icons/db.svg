@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72" fill="none" role="img" aria-labelledby="title">
+  <title id="title">数据库图标设计预览</title>
+  <defs>
+    <linearGradient id="body" x1="10" y1="17" x2="56" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#ECFAF8"/><stop offset=".55" stop-color="#C6EBE6"/><stop offset="1" stop-color="#96D5D1"/></linearGradient>
+    <linearGradient id="top" x1="13" y1="10" x2="51" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FFFD"/><stop offset="1" stop-color="#BCE7E1"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-15%" width="145%" height="145%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#79BDB8" flood-opacity=".13"/></filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M9 18v36c0 6 10.3 10 23 10s23-4 23-10V18" fill="url(#body)" stroke="#78BFB9" stroke-width="2.2"/>
+    <ellipse cx="32" cy="18" rx="23" ry="9.5" fill="url(#top)" stroke="#78BFB9" stroke-width="2.2"/>
+    <path d="M9 30c0 5.5 10.3 9.5 23 9.5s23-4 23-9.5M9 42c0 5.5 10.3 9.5 23 9.5s23-4 23-9.5" stroke="#87C9C3" stroke-width="2"/>
+    <path d="M14 20c3 3 9 4.5 15 5" stroke="white" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

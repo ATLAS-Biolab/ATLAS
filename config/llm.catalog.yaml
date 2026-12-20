@@ -1,0 +1,589 @@
+providers:
+  - id: openai
+    display_name: OpenAI
+    kind: openai_responses
+    base_url: https://api.openai.com/v1
+    byok_base_url: https://api.openai.com/v1
+    thinking_param: reasoning_effort
+    supports_tools: true
+    enabled: true
+
+  - id: deepseek
+    display_name: DeepSeek
+    kind: openai_compat
+    base_url: https://api.deepseek.com/v1
+    supports_tools: true
+    enabled: true
+
+  - id: anthropic
+    display_name: Anthropic
+    kind: anthropic
+    base_url: https://api.anthropic.com
+    byok_base_url: https://api.anthropic.com
+    thinking_param: reasoning_effort
+    supports_tools: true
+    enabled: true
+
+  - id: kimi
+    display_name: Kimi (Moonshot AI)
+    kind: openai_compat
+    # Moonshot Open Platform (platform.moonshot.cn). Kimi Code console keys need
+    # ATLAS_LLM_KIMI_BASE_URL=https://api.kimi.com/coding/v1 instead.
+    base_url: https://api.moonshot.cn/v1
+    supports_tools: true
+    enabled: true
+
+  - id: qwen
+    display_name: Qwen (Alibaba DashScope)
+    kind: openai_compat
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    # DashScope 兼容模式用 enable_thinking，不是 DeepSeek 的 thinking.type。
+    thinking_param: enable_thinking
+    supports_tools: true
+    enabled: true
+
+  - id: doubao
+    display_name: Doubao (Volcengine Ark)
+    kind: openai_compat
+    # 火山方舟 OpenAI 兼容根。控制台 Key 须与此端点同一地域；国际站另设
+    # ATLAS_LLM_DOUBAO_BASE_URL。
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    supports_tools: true
+    enabled: true
+
+  - id: mimo
+    display_name: Xiaomi MiMo
+    kind: openai_compat
+    # 按量付费 OpenAI 兼容根。Token Plan 的 Key 不能打这个地址，改
+    # ATLAS_LLM_MIMO_BASE_URL=https://token-plan-cn.xiaomimimo.com/v1。
+    # Chat Completions 的输出上限字段是 max_completion_tokens，不是 max_tokens。
+    base_url: https://api.xiaomimimo.com/v1
+    output_token_param: max_completion_tokens
+    supports_tools: true
+    enabled: true
+
+  - id: tencent
+    display_name: Tencent
+    kind: openai_compat
+    # 广州。新加坡 Key 改 ATLAS_LLM_TENCENT_BASE_URL=https://tokenhub-intl.tencentmaas.com/v1。
+    base_url: https://tokenhub.tencentmaas.com/v1
+    supports_tools: true
+    enabled: true
+
+  - id: minimax
+    display_name: MiniMax
+    kind: openai_compat
+    # 国内站 OpenAI 兼容根。国际站 Key 改 ATLAS_LLM_MINIMAX_BASE_URL=https://api.minimax.io/v1。
+    # 思考深度走 reasoning_effort（M4 / M3.1-Flash 强制思考，不接受 thinking.type=disabled 或
+    # reasoning_effort=none），输出上限走 max_completion_tokens。
+    base_url: https://api.minimax.cn/v1
+    thinking_param: reasoning_effort
+    output_token_param: max_completion_tokens
+    supports_tools: true
+    enabled: true
+
+  - id: google-ai-studio
+    display_name: Google AI Studio
+    kind: google
+    # Google AI Studio（Gemini Developer API）原生入口，使用静态 API Key（x-goog-api-key）。
+    # 同时支持平台侧（ATLAS_LLM_GOOGLE_AI_STUDIO_API_KEY / GEMINI_API_KEY）与个人 BYOK。
+    base_url: https://generativelanguage.googleapis.com/v1beta/models
+    byok_base_url: https://generativelanguage.googleapis.com/v1beta/models
+    thinking_param: reasoning_effort
+    supports_tools: true
+    enabled: false
+
+  - id: google-cloud
+    display_name: Google Cloud
+    kind: google
+    # Vertex AI Gemini 原生入口（publishers/google/models）。
+    base_url: "https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/global/publishers/google/models"
+    thinking_param: reasoning_effort
+    google_cloud: true
+    enabled: false
+
+  - id: google-cloud-claude
+    display_name: Google Cloud · Claude
+    kind: anthropic
+    base_url: "https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/global/publishers/anthropic/models"
+    thinking_param: reasoning_effort
+    google_cloud: true
+    enabled: false
+
+  - id: google-cloud-openai
+    display_name: Google Cloud · GPT (Private Preview)
+    kind: openai_responses
+    base_url: "https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/global/publishers/openai/v1"
+    thinking_param: reasoning_effort
+    google_cloud: true
+    enabled: false
+
+models:
+  # V4.1 Flash：官方 API 名即 catalog id（与 v4-flash / v4-pro 同一套写法）。
+  # 与 v4-flash 同档、同输出上限；默认开启思考，并声明 image 输入。
+  - id: deepseek-flash
+    provider_id: deepseek
+    display_name: DeepSeek-V4.1-Flash
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, high, max]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 600
+      default_detail: auto
+    enabled: true
+  # Flash：官方 API 名 + 显式关闭思考（默认 thinking=on / effort=high，体感偏慢）。
+  # 必须声明 [text]：缺省会被当成"未知可送图"，用户选它带图时辅助视觉不会跑，
+  # 图片直接打到上游，拿到 400 This model does not support image。
+  - id: deepseek-v4-flash
+    provider_id: deepseek
+    display_name: DeepSeek-V4-Flash
+    context_window: 256000
+    max_output_tokens: 65536
+    thinking: disabled
+    thinking_efforts: [low, high, max]
+    tool_calling_mode: openai
+    input_modalities: [text]
+    enabled: true
+  - id: deepseek-v4-pro
+    provider_id: deepseek
+    display_name: DeepSeek-V4-Pro
+    context_window: 256000
+    # Thinking is on by default; 16k is eaten by reasoning before any tool call.
+    max_output_tokens: 65536
+    thinking_efforts: [low, high, max]
+    tool_calling_mode: openai
+    input_modalities: [text]
+    enabled: true
+  # GPT-6.2：官方标称 1.05M，但输入超 272k 触发整单长上下文涨价（输入 2x / 输出 1.5x）。
+  # 产品窗口截到 256k（85% 自动压缩在 ~217k 触发），严控在 272k 涨价线之下。
+  - id: gpt-6.2-astra
+    provider_id: openai
+    display_name: GPT-6.2 Astra
+    context_window: 256000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 500
+    enabled: false
+  - id: gpt-6.2-sol
+    provider_id: openai
+    display_name: GPT-6.2 Sol
+    context_window: 256000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 500
+    enabled: false
+  # Claude 5.5 / Fable 5.2：官方 1M 统一定价（已取消 200k 阶梯涨价）；产品窗口对齐
+  # 目录内 1M 旗舰约定（300k，85% 压缩在 ~255k 触发），避免上下文膨胀拉高单轮费用。
+  - id: claude-opus-5-5
+    provider_id: anthropic
+    display_name: Claude Opus 5.5
+    context_window: 300000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, max]
+    tool_calling_mode: anthropic
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 100
+    enabled: false
+  - id: claude-sonnet-5-5
+    provider_id: anthropic
+    display_name: Claude Sonnet 5.5
+    context_window: 300000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, max]
+    tool_calling_mode: anthropic
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 100
+    enabled: false
+  - id: claude-haiku-5-5
+    provider_id: anthropic
+    display_name: Claude Haiku 5.5
+    context_window: 300000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, max]
+    tool_calling_mode: anthropic
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 100
+    enabled: false
+  - id: claude-fable-5-2
+    provider_id: anthropic
+    display_name: Claude Fable 5.2
+    context_window: 300000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, max]
+    tool_calling_mode: anthropic
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 100
+    enabled: false
+  # Gemini 4 / 3.8 Flash：官方 1M（1,048,576）统一定价（已取消 200k 阶梯涨价）；
+  # 产品窗口同样对齐 300k，同步最大输出 64k。Neon / Hydrogen 额外支持 xhigh；
+  # Carbon / Argon / 3.8 Flash 仅支持 low / medium / high（全系不接受 minimal/none）。
+  - id: gemini-4-carbon
+    provider_id: google-ai-studio
+    display_name: Gemini 4 Carbon
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: gemini-4-neon
+    provider_id: google-ai-studio
+    display_name: Gemini 4 Neon
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: gemini-4-argon
+    provider_id: google-ai-studio
+    display_name: Gemini 4 Argon
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: gemini-4-hydrogen
+    provider_id: google-ai-studio
+    display_name: Gemini 4 Hydrogen
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: gemini-3.8-flash
+    provider_id: google-ai-studio
+    display_name: Gemini 3.8 Flash
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: vertex-gemini-4-carbon
+    provider_id: google-cloud
+    wire_model: gemini-4-carbon
+    display_name: Gemini 4 Carbon (Google Cloud)
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: vertex-gemini-4-neon
+    provider_id: google-cloud
+    wire_model: gemini-4-neon
+    display_name: Gemini 4 Neon (Google Cloud)
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: vertex-gemini-4-argon
+    provider_id: google-cloud
+    wire_model: gemini-4-argon
+    display_name: Gemini 4 Argon (Google Cloud)
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: vertex-gemini-4-hydrogen
+    provider_id: google-cloud
+    wire_model: gemini-4-hydrogen
+    display_name: Gemini 4 Hydrogen (Google Cloud)
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: vertex-gemini-3.8-flash
+    provider_id: google-cloud
+    wire_model: gemini-3.8-flash
+    display_name: Gemini 3.8 Flash (Google Cloud)
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: vertex-claude-opus-5-5
+    provider_id: google-cloud-claude
+    wire_model: claude-opus-5-5
+    display_name: Claude Opus 5.5 (Google Cloud)
+    context_window: 300000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, max]
+    tool_calling_mode: anthropic
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 100
+    enabled: false
+  - id: vertex-claude-sonnet-5-5
+    provider_id: google-cloud-claude
+    wire_model: claude-sonnet-5-5
+    display_name: Claude Sonnet 5.5 (Google Cloud)
+    context_window: 300000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, max]
+    tool_calling_mode: anthropic
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 100
+    enabled: false
+  - id: vertex-gpt-6.2-astra
+    provider_id: google-cloud-openai
+    wire_model: gpt-6.2-astra
+    display_name: GPT-6.2 Astra (Google Cloud)
+    context_window: 256000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 500
+    enabled: false
+  - id: vertex-gpt-6.2-sol
+    provider_id: google-cloud-openai
+    wire_model: gpt-6.2-sol
+    display_name: GPT-6.2 Sol (Google Cloud)
+    context_window: 256000
+    max_output_tokens: 128000
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 500
+    enabled: false
+  - id: kimi-k3
+    provider_id: kimi
+    display_name: Kimi K3
+    context_window: 256000
+    max_output_tokens: 16384
+    tool_calling_mode: openai
+    enabled: true
+  - id: kimi-k2.6
+    provider_id: kimi
+    display_name: Kimi K2.6
+    context_window: 262144
+    max_output_tokens: 16384
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: true
+  - id: kimi-k2.7-code
+    provider_id: kimi
+    display_name: Kimi K2.7 Code
+    context_window: 262144
+    max_output_tokens: 16384
+    tool_calling_mode: openai
+    enabled: true
+  # Qwen3.8：DashScope 兼容模式官方 API 名即 catalog id（qwen3.8-max / qwen3.8-flash）。
+  # 两款原生图文/视频理解；Atlas 视觉只声明 image。官方默认开思考；high 会被上游映射到 xhigh。
+  # 官方标称 1M；产品窗口对齐 deepseek-flash（300k）。思考默认开，对齐 deepseek 思考档给 64k。
+  - id: qwen3.8-max
+    provider_id: qwen
+    display_name: Qwen 3.8 Max
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: true
+  - id: qwen3.8-flash
+    provider_id: qwen
+    display_name: Qwen 3.8 Flash
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: true
+  - id: qwen3.7-max
+    provider_id: qwen
+    display_name: Qwen 3.7 Max
+    context_window: 1000000
+    max_output_tokens: 32768
+    tool_calling_mode: openai
+    enabled: true
+  - id: qwen3.7-plus
+    provider_id: qwen
+    display_name: Qwen 3.7 Plus
+    context_window: 1000000
+    max_output_tokens: 16384
+    tool_calling_mode: openai
+    enabled: true
+  - id: qwen3.6-flash
+    provider_id: qwen
+    display_name: Qwen 3.6 Flash
+    context_window: 1000000
+    max_output_tokens: 16384
+    tool_calling_mode: openai
+    enabled: true
+  # 豆包 Seed：官方接入点 id 即 catalog id。三款均声明 image，用户选中带图时原生送图。
+  # 上下文按产品约定截到与 deepseek 同档（256k），不跟控制台 Evolving 的 1024k 标称走。
+  # max_output 对齐 deepseek-v4-flash，避免思考/长回复把工具轮次吃光。
+  - id: doubao-seed-evolving-latest-version
+    provider_id: doubao
+    display_name: Doubao-Seed-Evolving
+    context_window: 256000
+    max_output_tokens: 65536
+    thinking_efforts: [minimal, low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: true
+  - id: doubao-seed-2-1-pro-260915
+    provider_id: doubao
+    display_name: Doubao-Seed-2.1-pro (260915)
+    context_window: 256000
+    max_output_tokens: 65536
+    thinking: disabled
+    thinking_efforts: [minimal, low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: false
+  - id: doubao-seed-2-1-pro-260628
+    provider_id: doubao
+    display_name: Doubao-Seed-2.1-pro
+    context_window: 256000
+    max_output_tokens: 65536
+    thinking_efforts: [minimal, low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: true
+  - id: doubao-seed-2-1-turbo-260628
+    provider_id: doubao
+    display_name: Doubao-Seed-2.1-turbo
+    context_window: 256000
+    max_output_tokens: 65536
+    # 方舟默认开思考；turbo 走快路径，显式关掉（与 deepseek-v4-flash 同策略）。
+    thinking: disabled
+    thinking_efforts: [minimal, low, medium, high]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: true
+  # 方舟托管的 DeepSeek-V4.1-Flash。Model ID 用控制台日期版本，走同一套
+  # doubao Chat API（thinking.type + reasoning_effort）。方舟标称 1M 上下文、
+  # 默认 max_tokens 128k（回答与思维链合计）；这里与官方 deepseek-flash 对齐，
+  # 避免单轮思考把工具预算吃光。261214 是 2026-12-14 升级版。
+  - id: deepseek-v4-1-flash-261214
+    provider_id: doubao
+    display_name: DeepSeek-V4.1-Flash
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, high, max]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    image:
+      max_images_per_request: 600
+      default_detail: auto
+    enabled: true
+  # 小米 MiMo V2.6。官方标称 1M 上下文、最大输出 128k；产品窗口与输出上限对齐
+  # deepseek-v4-flash / deepseek-v4-pro（256k / 64k）。两款都原生看图。
+  # 思考只用 thinking.type（默认开），不传 reasoning_effort。
+  - id: mimo-v2.6-pro
+    provider_id: mimo
+    display_name: MiMo-V2.6-Pro
+    context_window: 256000
+    max_output_tokens: 65536
+    thinking: enabled
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: true
+  - id: mimo-v2.6-flash
+    provider_id: mimo
+    display_name: MiMo-V2.6-Flash
+    context_window: 256000
+    max_output_tokens: 65536
+    thinking: enabled
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: true
+  # 腾讯混元 Hy4（TokenHub，调用名 hy4）。官方标称 1M 上下文、最大输入 960k、
+  # 最大输出 64k，默认开思考，协议与 DeepSeek 一样走 thinking.type。
+  # 产品窗口与输出上限对齐 deepseek-flash（300k / 64k）。
+  # 思考强度不是 DeepSeek 的 low/high/max：官方 reasoning_effort 只有 high（默认）和 no_think。
+  # 不列 thinking_efforts，选择器只保留开/关。
+  - id: hy4
+    provider_id: tencent
+    display_name: Hy4
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    enabled: true
+  # MiniMax M4 / M3.1-Flash（OpenAI 兼容端点，官方 API 模型名含大写，经 wire_model 透传）。
+  # 官方标称 1M 上下文、统一定价无长上下文涨价线、原生多模态（Atlas 视觉只声明 image）。
+  # 产品窗口与输出上限对齐 deepseek-flash（300k / 64k），保持 openai 协议降级池可互救。
+  # 思考默认开启且不可关闭；provider 走 reasoning_effort（关闭开关时客户端自动降到 low）。
+  # 图片 detail 枚举为 low / default / high（无 auto），显式设为 default。
+  - id: minimax-m4
+    provider_id: minimax
+    wire_model: MiniMax-M4
+    display_name: MiniMax-M4
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh, max]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    image:
+      default_detail: default
+    enabled: true
+  - id: minimax-m3.1-flash
+    provider_id: minimax
+    wire_model: MiniMax-M3.1-Flash
+    display_name: MiniMax-M3.1-Flash
+    context_window: 300000
+    max_output_tokens: 65536
+    thinking: enabled
+    thinking_efforts: [low, medium, high, xhigh, max]
+    tool_calling_mode: openai
+    input_modalities: [text, image]
+    image:
+      default_detail: default
+    enabled: true
+# 非对话辅助模型（未来接入真实 embedding 等模型时在此登记）；生图模型 SSOT 为
+# config/image.catalog.yaml，启动时由组合根合并投影进同一份 ModelCatalog。
+auxiliary_models: []

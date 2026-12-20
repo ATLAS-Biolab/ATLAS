@@ -1,0 +1,72 @@
+# ATLAS default configuration (domain-neutral, self-hosted).
+#
+# Override values via environment variables (see `.env.example` and
+# `docs/CONFIGURATION.md`) or point `ATLAS_CONFIG` to a custom YAML file.
+
+app:
+  name: atlas
+  debug: false
+
+edition:
+  product: community
+  org_model: single
+
+database:
+  url: "sqlite+aiosqlite:///./data/atlas.db"
+
+# Public share links (/s/<token>) are enabled by default; set
+# ATLAS_AUTH_ALLOW_PUBLIC_SNAPSHOTS=false to require sign-in before viewing.
+auth:
+  allow_public_snapshots: true
+
+storage:
+  root: ./data/workspace
+
+# External resource catalog (optional); point to a custom YAML catalog or set
+# ATLAS_RESOURCES_LOCAL for local overlays.
+resources:
+  catalog_path: none
+
+# Bundled official connectors (Feishu and ima).
+# Set ATLAS_PLUGINS_SEED_DIR=none to disable automatic startup seeding (already-ingested
+# packs stay in CAS until disabled or removed by an admin). Third-party runtime
+# providers remain opt-in under plugins.providers.
+plugins:
+  seed_dir: plugins/official-connectors
+  providers:
+    enabled: false
+    allowlist: null
+    denylist: []
+    on_conflict: skip
+    on_error: skip
+
+hpc:
+  enabled: false
+  client_type: mock
+
+# Sandbox execution and protected secret_egress are enabled by default.
+# Build `deploy/sandbox/Dockerfile` and run `sandbox-runner` with
+# ATLAS_SANDBOX_TOKEN, or set ATLAS_CONTAINER_RUNTIME=disabled to run
+# chat and file workflows without Docker.
+container:
+  runtime: sandbox
+  default_image: atlas-sandbox:latest
+  network_mode: bridge
+  warm_pool_enabled: false
+  egress_proxy:
+    mode: legacy_bridge
+  secret_egress:
+    enabled: true
+
+mcp:
+  enabled: true
+  allow_stdio: false
+  allow_private_urls: false
+
+# User-owned SSH compute hosts (BYO SSH). Enabled by default; SSRF protection
+# rejects loopback/private/metadata IPs unless explicitly allowlisted via
+# ATLAS_REMOTE_COMPUTE_ALLOW_PRIVATE_HOSTS / ATLAS_REMOTE_COMPUTE_ALLOWED_CIDRS.
+remote_compute:
+  enabled: true
+  allow_private_hosts: false
+  allowed_cidrs: []

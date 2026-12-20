@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/sessions/permission_response.request.schema.json",
+  "title": "PermissionResponseRequest",
+  "type": "object",
+  "required": ["decision"],
+  "additionalProperties": false,
+  "properties": {
+    "decision": { "type": "boolean" },
+    "remember": { "type": ["string", "null"], "enum": ["session", "global", null] }
+  }
+}

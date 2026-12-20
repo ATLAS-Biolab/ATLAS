@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/sessions/replace_turn.request.schema.json",
+  "title": "ReplaceTurnRequest",
+  "type": "object",
+  "required": ["content"],
+  "additionalProperties": false,
+  "properties": {
+    "content": { "type": "string", "minLength": 1 },
+    "expected_history_revision": { "type": ["integer", "null"], "minimum": 0 },
+    "expected_turn_generation": { "type": ["integer", "null"], "minimum": 1 }
+  }
+}

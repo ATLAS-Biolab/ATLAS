@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/ui/molecule.schema.json",
+  "title": "smiles_draw molecule payload",
+  "type": "object",
+  "required": ["smiles"],
+  "additionalProperties": true,
+  "properties": {
+    "smiles": { "type": "string" },
+    "svg": { "type": "string" },
+    "artifact_path": { "type": "string" },
+    "engine": { "type": "string" }
+  }
+}

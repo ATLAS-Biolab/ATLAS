@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72" fill="none" role="img" aria-labelledby="title">
+  <title id="title">FASTA 序列 i-flask</title>
+  <defs>
+    <linearGradient id="ink" x1="7" y1="13" x2="56" y2="63" gradientUnits="userSpaceOnUse"><stop stop-color="#93D9D7"/><stop offset="1" stop-color="#54A9B4"/></linearGradient>
+    <linearGradient id="tile" x1="10" y1="31" x2="49" y2="59" gradientUnits="userSpaceOnUse"><stop stop-color="#B9EBDF"/><stop offset=".55" stop-color="#75CBBF"/><stop offset="1" stop-color="#47A9A8"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="135%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.7" flood-color="#63AEB4" flood-opacity=".10"/></filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="m8 14 8 7-8 7" stroke="url(#ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23 21h30" stroke="url(#ink)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M9 38h46M9 54h46" stroke="#5EB0B1" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+    <rect x="8" y="33" width="10" height="10" rx="2.5" fill="url(#tile)"/><rect x="21" y="33" width="10" height="10" rx="2.5" fill="url(#tile)"/><rect x="34" y="33" width="10" height="10" rx="2.5" fill="url(#tile)"/><rect x="47" y="33" width="10" height="10" rx="2.5" fill="url(#tile)"/>
+    <rect x="8" y="49" width="10" height="10" rx="2.5" fill="url(#tile)"/><rect x="21" y="49" width="10" height="10" rx="2.5" fill="url(#tile)"/><rect x="34" y="49" width="10" height="10" rx="2.5" fill="url(#tile)"/><rect x="47" y="49" width="10" height="10" rx="2.5" fill="url(#tile)"/>
+    <path d="M10.5 35.5h4M23.5 35.5h4M36.5 35.5h4M49.5 35.5h4M10.5 51.5h4M23.5 51.5h4M36.5 51.5h4M49.5 51.5h4" stroke="white" stroke-opacity=".42" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>

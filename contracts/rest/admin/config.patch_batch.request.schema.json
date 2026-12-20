@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/admin/config.patch_batch.request.schema.json",
+  "title": "AdminConfigPatchBatchRequest",
+  "description": "Atomic multi-key update for the 23 writable platform config keys (PATCH /api/auth/admin/config).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["values"],
+  "properties": {
+    "values": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": true
+    },
+    "group": {
+      "type": ["string", "null"],
+      "enum": ["email", "storage", "agent_policy", null]
+    }
+  }
+}

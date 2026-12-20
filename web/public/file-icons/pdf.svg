@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72" fill="none" role="img" aria-labelledby="title">
+  <title id="title">PDF 文件</title>
+  <defs>
+    <linearGradient id="paper" x1="8" y1="4" x2="56" y2="69" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF5654"/>
+      <stop offset="0.44" stop-color="#F72228"/>
+      <stop offset="1" stop-color="#C90B1B"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="42" y1="2" x2="56" y2="19" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE5DE"/>
+      <stop offset="0.58" stop-color="#FFC3B9"/>
+      <stop offset="1" stop-color="#F5827C"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="4" y1="8" x2="43" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0.2"/>
+      <stop offset="0.7" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-10%" width="135%" height="130%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#8F1020" flood-opacity="0.18"/>
+    </filter>
+    <clipPath id="pageClip">
+      <path d="M12 2H41L58 19V61C58 66 54 70 49 70H12C7 70 3 66 3 61V11C3 6 7 2 12 2Z"/>
+    </clipPath>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M12 2H41L58 19V61C58 66 54 70 49 70H12C7 70 3 66 3 61V11C3 6 7 2 12 2Z" fill="url(#paper)"/>
+    <g clip-path="url(#pageClip)">
+      <path d="M3 2H58V70H3V2Z" fill="url(#sheen)"/>
+      <path d="M55 18H58V64C58 67 55 70 51 70H48C53 68 55 65 55 61V18Z" fill="#8E0715" opacity="0.13"/>
+      <path d="M12 3H40" stroke="white" stroke-opacity="0.23" stroke-linecap="round"/>
+    </g>
+    <path d="M41 2V13C41 16.3 43.7 19 47 19H58L41 2Z" fill="url(#fold)"/>
+    <path d="M41 2V13C41 16.3 43.7 19 47 19H58" stroke="white" stroke-opacity="0.48" stroke-width="0.8"/>
+    <path d="M42 17.5C43.2 19.1 44.8 20 47 20H57" stroke="#A90E1A" stroke-opacity="0.15" stroke-width="1.2"/>
+    <text x="30.5" y="50" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.6" text-anchor="middle">PDF</text>
+  </g>
+</svg>

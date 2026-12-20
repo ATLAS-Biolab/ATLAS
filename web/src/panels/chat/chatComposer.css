@@ -1,0 +1,730 @@
+.composer-textarea[contenteditable="false"] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Closes the last reply, inside the message column: word centered, lines fade out. */
+.turn-outcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  margin: 20px 0 2px;
+  font-size: var(--fs-12);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.turn-outcome::before,
+.turn-outcome::after {
+  content: "";
+  flex: 1 1 0;
+  min-width: 2.5rem;
+  height: 1px;
+}
+.turn-outcome::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, currentColor 10%, transparent) 32%,
+    color-mix(in srgb, currentColor 34%, transparent) 68%,
+    color-mix(in srgb, currentColor 62%, transparent) 100%
+  );
+}
+.turn-outcome::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, currentColor 62%, transparent) 0%,
+    color-mix(in srgb, currentColor 34%, transparent) 32%,
+    color-mix(in srgb, currentColor 10%, transparent) 68%,
+    transparent 100%
+  );
+}
+.turn-outcome[data-tone="done"] {
+  color: var(--blue);
+}
+.turn-outcome[data-tone="wait"] {
+  color: var(--warn);
+}
+.turn-outcome[data-tone="bad"] {
+  color: var(--err);
+}
+.turn-outcome[data-tone="run"] {
+  color: var(--muted);
+}
+
+/* composer — pinned at panel bottom (feedback / permission live in chat scroll) */
+.composer {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  padding: 8px 14px 14px;
+  /* 底栏本身不铺底色。待办比消息窄，铺满会把待办两侧的正文一起盖住。 */
+  background: transparent;
+  overflow: visible;
+  pointer-events: auto;
+}
+.composer.composer--hero-empty {
+  padding-top: 0;
+}
+.composer-box {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 8px 14px;
+  border-radius: 22px;
+  border: 0;
+  background: var(--composer-bg, var(--bg));
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.1),
+    0 2px 8px rgba(15, 23, 42, 0.05);
+  transition:
+    box-shadow 0.26s ease,
+    border-radius 0.26s ease,
+    background-color 0.22s ease;
+}
+[data-theme="dark"] .composer-box {
+  /* 暗夜下 --ink 为浅色，避免直接复用 var(--ink) 产生发白的外发光晕。 */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 2px 8px rgba(0, 0, 0, 0.22);
+}
+.composer--hero-empty .composer-box {
+  padding: 14px 14px 10px 18px;
+  border-radius: 26px;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.1),
+    0 6px 24px -6px rgba(15, 23, 42, 0.08),
+    0 2px 6px -2px rgba(15, 23, 42, 0.04);
+}
+[data-theme="dark"] .composer--hero-empty .composer-box {
+  background: #1b1e26;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 8px 24px -8px rgba(0, 0, 0, 0.38);
+}
+.composer-stack {
+  width: 100%;
+}
+.composer--hero-empty .composer-stack {
+  max-width: min(100%, var(--assistant-col, 768px));
+  margin-inline: auto;
+}
+.composer-card-dock {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* 比输入框窄一圈，避开 22px 上圆角，底边平贴在输入框上沿（与待办一致）。 */
+  width: calc(100% - 48px);
+  max-width: calc(100% - 48px);
+  margin: 0 24px;
+  transform-origin: bottom center;
+  animation: composer-card-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes composer-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* 比输入框窄一圈，避开上圆角，底边才能平贴在输入框上沿。 */
+.composer .composer-todo,
+.composer .composer-queue {
+  width: calc(100% - 48px);
+  max-width: calc(100% - 48px);
+  margin: 0 24px;
+}
+.composer .composer-todo + .composer-queue {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.composer-field {
+  display: block;
+  min-height: calc(2 * 1.625em);
+  overflow: visible;
+  font-size: 15px;
+}
+.composer-field :deep(.composer-chip-host) {
+  display: inline-flex;
+  vertical-align: -0.12em;
+  max-width: 100%;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  user-select: none;
+}
+.composer-field .inline-ref,
+.composer-field :deep(.inline-ref) {
+  max-width: min(100%, 22rem);
+}
+.composer-textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.625;
+  color: var(--ink);
+  background: transparent;
+  min-height: calc(2 * 1.625em);
+  max-height: 200px;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  white-space: pre-wrap;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.composer-textarea:focus,
+.composer-textarea:focus-visible {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+/* 暗色输入底是 #2c2c2e，全局选区用 --surface-3 (#303030)，几乎看不出选中。 */
+[data-theme="dark"] .composer-textarea::selection,
+[data-theme="dark"] .composer-textarea *::selection {
+  background: #fff;
+  color: #181818;
+}
+[data-theme="dark"] .composer-textarea::-moz-selection,
+[data-theme="dark"] .composer-textarea *::-moz-selection {
+  background: #fff;
+  color: #181818;
+}
+.composer-textarea.is-empty::before {
+  content: attr(data-placeholder);
+  color: var(--muted-2);
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+.composer-textarea::-webkit-scrollbar {
+  width: 6px;
+}
+.composer-textarea::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+.composer-textarea::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 3px;
+}
+.composer-textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-2);
+}
+.composer-bar {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  gap: 8px;
+  container: chat-composer / inline-size;
+}
+.composer-bar-left {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin-left: -6px;
+  gap: 6px;
+  flex: none;
+}
+.composer-bar-hint {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--warn);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 统一控件间距；魔杖和图片图标各有 8px 留白，静态可见边缘间距均为 14px。 */
+.composer-tools {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.action-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  flex: none;
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+.action-btn:hover:not(:disabled) {
+  background: var(--blue-press);
+  transform: scale(1.02);
+}
+.action-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.action-btn--busy {
+  animation: action-btn-pulse 1.2s ease-in-out infinite;
+}
+.action-btn--busy:hover:not(:disabled),
+.action-btn--busy:active:not(:disabled) {
+  /* 运行中由 pulse 接管缩放，避免 hover 打断动画 */
+  transform: none;
+}
+@keyframes action-btn-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .action-btn--busy {
+    animation: none;
+  }
+}
+.action-ic {
+  width: 16px;
+  height: 16px;
+}
+.action-ic--send {
+  width: 20px;
+  height: 20px;
+}
+
+.composer-box--drop {
+  outline: 2px dashed var(--accent, #4a7dff);
+  outline-offset: -2px;
+}
+
+.attachment-input {
+  display: none;
+}
+
+.attachment-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.attachment-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.attachment-strip--divided {
+  padding: 2px 0 11px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--line, color-mix(in srgb, var(--ink, #111827) 14%, transparent));
+}
+
+.attachment-chem {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 60px;
+  border: 1px solid color-mix(in srgb, var(--ink, #111827) 22%, transparent);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-theme="dark"] .attachment-chem {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.attachment-chem:hover {
+  border-color: color-mix(in srgb, var(--ink, #111827) 38%, transparent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .attachment-chem:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.attachment-chem-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.attachment-chem-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.attachment-chem-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+  color: #374151;
+}
+
+.attachment-chem-fallback-ico {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.attachment-chem-fallback-name {
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.attachment-chip {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.09));
+  border-radius: 12px;
+  background: var(--bg, #ffffff);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.attachment-chip--ready:hover {
+  border-color: var(--line-strong, rgba(15, 23, 42, 0.18));
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+}
+
+.attachment-chip--uploading {
+  opacity: 0.75;
+}
+
+.attachment-chip--failed {
+  border-color: color-mix(in srgb, var(--danger, #d9534f) 55%, var(--line));
+}
+
+.attachment-chip-main {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+
+.attachment-chip-main:disabled {
+  cursor: default;
+}
+
+.attachment-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.attachment-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.attachment-remove,
+.attachment-file-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.attachment-remove {
+  background: color-mix(in srgb, var(--bg, #ffffff) 86%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.attachment-chem:hover .attachment-remove,
+.attachment-chem:focus-within .attachment-remove,
+.attachment-chip:hover .attachment-remove,
+.attachment-chip:focus-within .attachment-remove,
+.attachment-chip--uploading .attachment-remove,
+.attachment-chip--failed .attachment-remove,
+.attachment-file:hover .attachment-file-remove,
+.attachment-file:focus-within .attachment-file-remove,
+.attachment-file--uploading .attachment-file-remove,
+.attachment-file--failed .attachment-file-remove {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.attachment-remove:hover {
+  background: var(--bg, #ffffff);
+  color: var(--ink);
+}
+
+.attachment-file-remove:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+:global([data-theme="dark"]) .attachment-remove {
+  background: color-mix(in srgb, var(--surface, #1f2023) 86%, transparent);
+}
+
+:global([data-theme="dark"]) .attachment-remove:hover {
+  background: var(--surface, #1f2023);
+  color: var(--ink);
+}
+
+@media (hover: none) {
+  .attachment-remove,
+  .attachment-file-remove {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.attachment-file {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  width: 248px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 24px 0 10px;
+  gap: 8px;
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.09));
+  border-radius: 12px;
+  background: var(--bg, #ffffff);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  color: var(--ink);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.attachment-file--ready:hover {
+  border-color: var(--line-strong, rgba(15, 23, 42, 0.18));
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+}
+
+:global([data-theme="dark"]) .attachment-chip,
+:global([data-theme="dark"]) .attachment-file {
+  background: var(--surface, #1f2023);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+:global([data-theme="dark"]) .attachment-chip--ready:hover,
+:global([data-theme="dark"]) .attachment-file--ready:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+}
+
+.attachment-file--uploading {
+  opacity: 0.85;
+}
+
+.attachment-file--failed {
+  border-color: color-mix(in srgb, var(--danger, #d9534f) 55%, var(--line));
+  background: color-mix(in srgb, var(--danger, #d9534f) 7%, var(--bg, #ffffff));
+}
+
+.attachment-file-main {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.attachment-file-main:disabled {
+  cursor: default;
+}
+
+.attachment-file-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+}
+
+.attachment-file-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 2px;
+}
+
+.attachment-file-name {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.attachment-file-stem {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-file-ext {
+  flex: none;
+  white-space: nowrap;
+}
+
+.attachment-file-size,
+.attachment-file-pct {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.attachment-file-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--blue) 14%, transparent);
+  pointer-events: none;
+}
+
+.attachment-file-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.18s ease;
+}
+
+/* 附件按钮不是主操作：默认透明无底色，仅 hover/active 给轻微圆形反馈。
+   注意必须显式写回 background，否则会继承 .action-btn:hover 的蓝色主按钮底色。 */
+.action-btn--ghost {
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2, var(--ink));
+}
+
+.action-btn--ghost:hover:not(:disabled),
+.action-btn--ghost:focus-visible:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
+  transform: none;
+}
+
+.action-btn--ghost:active:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--ink);
+  transform: none;
+}
+
+.action-btn--ghost .action-ic,
+.action-btn--ghost :deep(.ico) {
+  width: 16px;
+  height: 16px;
+}
+
+.action-btn--ghost .action-ic--attach {
+  display: block;
+  width: 18px;
+  height: 18px;
+}

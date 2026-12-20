@@ -1,0 +1,5 @@
+# System matplotlibrc for atlas-sandbox.
+# Only listed keys override mpl-data defaults. Font cache still writes to $HOME.
+font.family: sans-serif
+font.sans-serif: Noto Sans CJK SC, Noto Sans CJK TC, Liberation Sans, DejaVu Sans, sans-serif
+axes.unicode_minus: False

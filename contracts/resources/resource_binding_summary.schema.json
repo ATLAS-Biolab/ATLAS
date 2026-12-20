@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/resources/resource_binding_summary.schema.json",
+  "title": "ResourceBindingSummary",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "slug",
+    "scope",
+    "enabled",
+    "health_status",
+    "origin",
+    "update_status",
+    "capabilities",
+    "tags"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^res_[0-9a-f]{12}$" },
+    "kind": { "$ref": "resource_kind.schema.json" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "scope": { "$ref": "workspace_scope.schema.json" },
+    "enabled": { "type": "boolean" },
+    "health_status": {
+      "type": "string",
+      "enum": ["unknown", "ok", "degraded", "error"]
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["local", "system"]
+    },
+    "source_ref": { "type": ["string", "null"] },
+    "pack_ref": {
+      "type": ["string", "null"],
+      "description": "Owning official MCP skill pack id "
+    },
+    "version": { "type": ["string", "null"] },
+    "latest_version": { "type": ["string", "null"] },
+    "update_status": {
+      "type": "string",
+      "enum": ["unknown", "current", "update_available", "pinned"]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

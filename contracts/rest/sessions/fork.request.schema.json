@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/sessions/fork.request.schema.json",
+  "title": "SessionForkRequest",
+  "description": "POST /api/sessions/{source_session_id}/fork request. Target session ID is the idempotency key.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "through_message_id",
+    "new_session_id"
+  ],
+  "properties": {
+    "through_message_id": {
+      "type": "string",
+      "pattern": "^msg_[0-9a-f]{12}$",
+      "minLength": 16,
+      "maxLength": 16
+    },
+    "new_session_id": {
+      "type": "string",
+      "pattern": "^web_[0-9a-f]{12}$",
+      "minLength": 16,
+      "maxLength": 16
+    }
+  }
+}

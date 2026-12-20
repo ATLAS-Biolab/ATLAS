@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/types/turn_replaced.schema.json",
+  "title": "turn.replaced payload",
+  "type": "object",
+  "required": [
+    "message_id",
+    "replaces_message_id",
+    "user_message",
+    "removed_message_ids",
+    "cancelled_jobs",
+    "cancel_failures"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "message_id": { "type": "string", "minLength": 1 },
+    "replaces_message_id": { "type": "string", "minLength": 1 },
+    "user_message": { "$ref": "item_completed.schema.json#/$defs/display_message" },
+    "removed_message_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "cancelled_jobs": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "cancel_failures": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  }
+}

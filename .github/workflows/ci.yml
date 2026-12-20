@@ -1,0 +1,140 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,web-api,mcp]"
+          python -m pip check
+
+      - name: Verify lockfile consistency
+        if: matrix.python-version == '3.13'
+        run: |
+          python -m pip install uv
+          uv lock --check
+
+      - name: Ruff lint and format
+        run: |
+          ruff check core apps tests
+          ruff format --check core apps tests
+
+      - name: Import linter
+        run: lint-imports
+
+      - name: Contract schema validation
+        run: python scripts/validate_contracts.py
+
+      - name: i18n checks
+        run: python scripts/check_i18n.py
+
+      - name: Pytest
+        env:
+          ATLAS_LOAD_DOTENV: "0"
+        run: python -m pytest -c pyproject.toml --rootdir=. -q --cov=core --tb=short
+
+  minimal-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install web-api only
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[web-api]"
+          python -m pip check
+
+      - name: Verify fresh startup without dev or optional extras
+        env:
+          ATLAS_LOAD_DOTENV: "0"
+        run: |
+          python - <<'PY'
+          import asyncio, tempfile
+          from pathlib import Path
+          from dataclasses import replace
+          from core.config import load_settings
+          from core.config.models import DatabaseConfig, StorageConfig
+          from core.storage import SqliteAdapter
+          from core.storage.migration import MigrationManager
+          from apps.web_api.di import build_container, startup_container, shutdown_container
+
+          async def main() -> None:
+              with tempfile.TemporaryDirectory() as td:
+                  tp = Path(td)
+                  settings = replace(
+                      load_settings(),
+                      database=DatabaseConfig(url=f"sqlite+aiosqlite:///{tp / 'smoke.db'}"),
+                      storage=StorageConfig(root=str(tp / "workspace")),
+                  )
+                  container = build_container(settings)
+                  await startup_container(container)
+                  try:
+                      assert container.resource_catalog.list() == []
+                      pack_ids = sorted(p.manifest.pack_id for p in container.plugin_pack_registry.list_all())
+                      assert pack_ids == ["feishu", "ima"]
+                      skill_ids = sorted(
+                          r.skill_id for r in await container.skill_catalog.list_by_layer("platform")
+                      )
+                      assert skill_ids == ["skill-creator"]
+                      tools = {t.name for t in container.tool_registry.list()}
+                      assert {"bash", "python", "package_list"} <= tools
+                      rows = await container.db.fetch_all(
+                          "SELECT agent_id, role_kind FROM agent_configs WHERE scope = 'public' AND is_active = 1 ORDER BY agent_id"
+                      )
+                      assert [(r["agent_id"], r["role_kind"]) for r in rows] == [("atlas", "primary"), ("general", "generic")]
+                  finally:
+                      await shutdown_container(container)
+
+          asyncio.run(main())
+          PY
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx vue-tsc -b
+
+      - name: Vitest
+        run: npm test -- --maxWorkers=4
+
+      - name: Production build
+        run: npm run build

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/types/stream_snapshot.schema.json",
+  "title": "stream.snapshot payload",
+  "type": "object",
+  "required": [
+    "snapshot_seq",
+    "messages",
+    "streaming_items",
+    "active_runs",
+    "pending_permissions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "snapshot_seq": { "type": "integer", "minimum": 0 },
+    "messages": {
+      "type": "array",
+      "description": "Main-session canonical DisplayMessage page only (never contains subagent rows).",
+      "items": { "$ref": "item_completed.schema.json#/$defs/display_message" }
+    },
+    "streaming_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "message_type"],
+        "additionalProperties": false,
+        "properties": {
+          "item_id": { "type": "string", "minLength": 1 },
+          "message_type": { "type": "string", "minLength": 1 },
+          "text": { "type": "string" },
+          "text_done": { "type": "boolean" },
+          "reasoning": { "type": "string" },
+          "reasoning_done": { "type": "boolean" },
+          "tool_name": { "type": ["string", "null"] },
+          "tool_call_id": { "type": ["string", "null"] },
+          "display_content": { "type": "string" },
+          "display_style": { "type": "string" },
+          "data": { "type": "object" }
+        }
+      }
+    },
+    "active_runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["run_id", "session_id", "state"],
+        "additionalProperties": true,
+        "properties": {
+          "run_id": { "type": "string", "minLength": 1 },
+          "session_id": { "type": "string", "minLength": 1 },
+          "state": {
+            "type": "string",
+            "enum": ["accepted", "running", "waiting_subagents", "done", "failed", "cancelled", "interrupted"]
+          },
+          "phase": { "type": ["string", "null"] },
+          "iteration": { "type": "integer", "minimum": 0 },
+          "tool_name": { "type": ["string", "null"] },
+          "agent_id": { "type": ["string", "null"] },
+          "agent_name": { "type": ["string", "null"] },
+          "parent_run_id": { "type": ["string", "null"] },
+          "parent_tool_call_id": { "type": ["string", "null"] },
+          "output": { "type": ["string", "null"] },
+          "progress_message": { "type": ["object", "null"] },
+          "created_at": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "pending_permissions": {
+      "type": "array",
+      "items": { "$ref": "permission_updated.schema.json#/$defs/permission_request" }
+    },
+    "has_more": { "type": "boolean" },
+    "oldest_index": { "type": ["integer", "null"], "minimum": 0 },
+    "total": { "type": "integer", "minimum": 0 },
+    "querying": { "type": "boolean" },
+    "mounted_mcp": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "tool_count"],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "tool_count": { "type": "integer", "minimum": 0 },
+          "tools": { "type": "array", "items": { "type": "string" } },
+          "error": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": { "type": ["string", "null"] },
+        "selection": { "type": ["string", "null"], "minLength": 1 },
+        "thinking_payload": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "selection": { "type": "string", "minLength": 1 },
+            "thinking_enabled": { "type": "boolean" },
+            "thinking_effort": { "type": ["string", "null"], "minLength": 1 }
+          }
+        }
+      }
+    },
+    "queued_messages": {
+      "type": "array",
+      "items": { "$ref": "session_updated.schema.json#/$defs/queued_message" }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/rest/sessions/review.response.schema.json",
+  "title": "SessionReviewResponse",
+  "description": "201 response of POST /api/sessions/{source_session_id}/review. Every call creates a new cold-start review session.",
+  "$defs": {
+    "ReviewOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_session_id",
+        "anchor_message_id",
+        "anchor_message_index"
+      ],
+      "properties": {
+        "source_session_id": {
+          "type": "string",
+          "pattern": "^web_[0-9a-f]{12}$",
+          "minLength": 16,
+          "maxLength": 16
+        },
+        "anchor_message_id": {
+          "type": "string",
+          "pattern": "^msg_[0-9a-f]{12}$",
+          "minLength": 16,
+          "maxLength": 16
+        },
+        "anchor_message_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session"
+  ],
+  "properties": {
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "user_id",
+        "project_id",
+        "parent_session_id",
+        "title",
+        "is_active",
+        "created_at",
+        "updated_at",
+        "review_origin"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^web_review_[0-9a-f]{12}$"
+        },
+        "user_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent_session_id": {
+          "type": "string",
+          "pattern": "^web_[0-9a-f]{12}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "review_origin": {
+          "$ref": "#/$defs/ReviewOrigin"
+        }
+      }
+    }
+  }
+}

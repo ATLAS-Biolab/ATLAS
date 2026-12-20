@@ -1,0 +1,614 @@
+/* Markdown prose — shared by chat answers, .md preview, and v-html surfaces.
+   Visual baseline: 14px / 24px typographic scale. */
+
+.markdown-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--sans);
+  font-size: var(--md-fs, 14px);
+  font-weight: 400;
+  line-height: var(--md-lh, 24px);
+  color: var(--ink);
+  text-autospace: normal;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+}
+
+.markdown-body h1 {
+  margin: 32px 0 16px;
+  font-size: var(--md-h1-fs, 21px);
+  font-weight: 700;
+  line-height: var(--md-h1-lh, 30px);
+}
+
+.markdown-body h2 {
+  margin: 32px 0 16px;
+  font-size: var(--md-h2-fs, 19px);
+  font-weight: 700;
+  line-height: var(--md-h2-lh, 28px);
+}
+
+.markdown-body h3 {
+  margin: 32px 0 16px;
+  font-size: var(--md-h3-fs, 18px);
+  font-weight: 700;
+  line-height: var(--md-h3-lh, 26px);
+}
+
+.markdown-body h4 {
+  margin: 16px 0;
+  font-size: var(--md-fs, 14px);
+  font-weight: 600;
+  line-height: var(--md-lh, 24px);
+}
+
+.markdown-body h5,
+.markdown-body h6 {
+  margin: 16px 0;
+  font-size: var(--md-fs, 14px);
+  font-weight: 600;
+  line-height: var(--md-lh, 24px);
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) strong {
+  font-weight: inherit;
+}
+
+.markdown-body p {
+  margin: 8px 0;
+}
+
+.markdown-body :is(h4, h5, h6) + :is(ul, ol) {
+  margin-top: 8px;
+}
+
+.markdown-body :is(h4, h5, h6):has(+ :is(ul, ol)) {
+  margin-bottom: 8px;
+}
+
+.markdown-body a {
+  position: relative;
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  margin-left: -3px;
+  margin-right: -3px;
+  transition: box-shadow var(--dur-2, 0.16s) var(--ease, ease);
+}
+
+.markdown-body a:hover,
+.markdown-body a:focus {
+  outline: none;
+  text-decoration: underline dotted var(--blue);
+  text-underline-offset: 3px;
+}
+
+.markdown-body a:focus-visible {
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 16px 0;
+  padding-left: 18px;
+}
+
+.markdown-body li:not(:first-child) {
+  margin-top: 6px;
+}
+
+.markdown-body li > ul,
+.markdown-body li > ol {
+  margin-top: 4px;
+}
+
+.markdown-body li::marker {
+  color: var(--ink-2);
+}
+
+.markdown-body :is(ul, ol) ol {
+  list-style-position: inside;
+  padding-left: 0;
+}
+
+.markdown-body :is(ul, ol) ol li p {
+  display: inline;
+}
+
+.markdown-body li > p {
+  margin: 8px 0;
+}
+
+.markdown-body li > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-body li > *:last-child:not(.code-scroll) {
+  margin-bottom: 0;
+}
+
+.markdown-body ul.contains-task-list,
+.markdown-body ul:has(> li.task-list-item) {
+  list-style: none;
+  padding-left: 0.15rem;
+}
+
+.markdown-body li.task-list-item {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.markdown-body li.task-list-item > label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: default;
+}
+
+.markdown-body li.task-list-item input.task-list-item-checkbox {
+  margin: 0 8px 0 0;
+  flex: none;
+  accent-color: var(--ink-2);
+}
+
+.markdown-body hr {
+  display: block;
+  height: 0.5px;
+  margin: 32px 0;
+  border: none;
+  background: var(--md-hairline, var(--line-2));
+}
+
+.markdown-body blockquote {
+  margin: 16px 0 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--muted-2);
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.markdown-body :not(pre) > code {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  font-family: var(--mono);
+  font-size: 0.875em !important;
+  font-weight: 400;
+  line-height: 19px;
+  color: inherit;
+  background: var(--md-inline-code-bg);
+  border: 0.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0 5px;
+  text-autospace: no-autospace;
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) code {
+  font: inherit;
+  font-family: var(--mono);
+}
+
+.markdown-body .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.markdown-body .file-chip {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 500;
+  line-height: inherit;
+  vertical-align: baseline;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.markdown-body .file-chip:hover,
+.markdown-body .file-chip:focus {
+  outline: none;
+  text-decoration: underline dotted var(--blue);
+  text-underline-offset: 3px;
+}
+
+.markdown-body .file-chip-name,
+.markdown-body .file-chip-line {
+  color: inherit;
+}
+
+.markdown-body .md-plain-link {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  cursor: inherit;
+  border: none;
+  margin: 0;
+}
+
+.markdown-body .md-anchor-link {
+  cursor: pointer;
+}
+
+.markdown-body h1[id],
+.markdown-body h2[id],
+.markdown-body h3[id],
+.markdown-body h4[id],
+.markdown-body h5[id],
+.markdown-body h6[id] {
+  scroll-margin-top: 12px;
+}
+
+.markdown-body .md-table-wrap {
+  max-width: 100%;
+  margin: 16px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-scroll-thumb) transparent;
+}
+
+.markdown-body .md-table-wrap table {
+  border-collapse: collapse;
+  width: max-content;
+  max-width: max-content;
+  margin: 0;
+}
+
+.markdown-body .md-table-wrap:not(:has(th:nth-child(4), td:nth-child(4))) table,
+.markdown-body blockquote .md-table-wrap table {
+  width: 100%;
+  max-width: none;
+}
+
+.markdown-body th,
+.markdown-body td {
+  max-width: min(30vw, 320px);
+  min-width: 100px;
+  padding: 10px 16px;
+  text-align: start;
+  white-space: normal;
+  color: var(--ink);
+  font-size: var(--md-table-fs, 13px);
+  font-weight: 400;
+  line-height: var(--md-table-lh, 22px);
+  border: none;
+  border-bottom: 0.5px solid var(--md-hairline, var(--line-2));
+}
+
+.markdown-body th {
+  font-weight: 500;
+  background: transparent;
+  border-bottom-color: var(--md-hairline-strong, var(--line));
+}
+
+.markdown-body th:first-child,
+.markdown-body td:first-child {
+  padding-left: 0;
+}
+
+.markdown-body td:last-child,
+.markdown-body th:last-child {
+  padding-right: 0;
+}
+
+.markdown-body table code {
+  font-size: 11px;
+}
+
+.markdown-body .code-scroll {
+  position: relative;
+  margin: 16px 0;
+  color: var(--ink);
+  background: var(--md-code-block-bg);
+  border: none;
+  border-radius: 12px;
+  overflow: visible;
+  text-autospace: no-autospace;
+}
+
+.markdown-body .code-block-head {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  background: var(--md-code-banner-bg);
+  border: none;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.markdown-body .code-block-head--no-lang {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 7;
+  justify-content: flex-end;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.markdown-body .code-block-head--no-lang .code-copy {
+  pointer-events: auto;
+}
+
+.markdown-body .code-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.markdown-body .code-scroll:hover .code-copy,
+.markdown-body .code-scroll:focus-within .code-copy,
+.markdown-body .code-copy.is-copied {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .markdown-body .code-copy {
+    opacity: 1;
+  }
+}
+
+.markdown-body .code-copy:hover {
+  background: color-mix(in srgb, var(--muted) 12%, transparent);
+  color: var(--ink-2);
+}
+
+.markdown-body .code-copy-ic {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+.markdown-body .code-lang {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 18px;
+  text-transform: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.markdown-body .code-copy .ic-check {
+  display: none;
+}
+
+.markdown-body .code-copy.is-copied {
+  color: var(--ok);
+}
+
+.markdown-body .code-copy.is-copied .ic-copy {
+  display: none;
+}
+
+.markdown-body .code-copy.is-copied .ic-check {
+  display: block;
+}
+
+.markdown-body .code-scroll-body {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.markdown-body .code-scroll .hljs,
+.markdown-body .code-scroll pre.hljs {
+  margin: 0 !important;
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--md-code-block-bg) !important;
+  border: none;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 19px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.markdown-body .code-scroll pre.hljs code {
+  font: inherit;
+  padding: 0;
+  background: none;
+  color: inherit;
+  white-space: inherit;
+}
+
+.markdown-body pre:not(.hljs):not(.mermaid) {
+  margin: 16px 0;
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--md-code-block-bg);
+  color: var(--ink);
+  border: none;
+  border-radius: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 19px;
+  max-width: 100%;
+  text-autospace: no-autospace;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  white-space: pre-wrap;
+}
+
+.markdown-body .mermaid-frame {
+  position: relative;
+  margin: 16px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--blue-soft) 55%, transparent), transparent 55%),
+    var(--surface);
+}
+
+.markdown-body pre.mermaid {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1.1rem 1rem 1rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+
+.markdown-body pre.mermaid.mermaid-zoomable {
+  cursor: zoom-in;
+}
+
+.markdown-body .mermaid-actions {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.3rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.markdown-body .mermaid-frame:hover .mermaid-actions,
+.markdown-body .mermaid-frame:focus-within .mermaid-actions {
+  opacity: 1;
+}
+
+.markdown-body .mermaid-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.markdown-body .mermaid-btn-ic {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.markdown-body .mermaid-btn:hover {
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+  color: var(--ink);
+}
+
+.markdown-body[data-atlas-md-preview] .mermaid-actions {
+  display: none;
+}
+
+.markdown-body img.md-img-missing {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 1.5rem;
+  opacity: 0.55;
+  outline: 1px dashed color-mix(in srgb, var(--err, #b91c1c) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.markdown-body.md-zoom-images img:not(.md-img-missing) {
+  cursor: zoom-in;
+}
+
+.markdown-body img[data-atlas-workspace-src]:not([src]):not(.md-img-missing) {
+  background: var(--surface-2);
+  opacity: 0.5;
+}
+
+.markdown-body img[data-atlas-workspace-src]:not([src]):not(.md-img-missing):not([data-atlas-known-dims]) {
+  min-width: 120px;
+  min-height: 72px;
+}
+
+.markdown-body img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 8px;
+  background: var(--bg);
+  object-fit: contain;
+}
+
+.markdown-body .mermaid,
+.markdown-body .mermaid svg {
+  max-width: 100%;
+}
+
+.markdown-body details {
+  margin: 16px 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+}
+
+.markdown-body > *:first-child,
+.markdown-body p:first-child {
+  margin-top: 0 !important;
+}
+
+.markdown-body > *:last-child,
+.markdown-body p:last-child {
+  margin-bottom: 0 !important;
+}

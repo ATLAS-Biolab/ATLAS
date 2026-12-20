@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/resources/resource_kind.schema.json",
+  "title": "ResourceKind",
+  "type": "string",
+  "enum": [
+    "mcp_server",
+    "database",
+    "http_api",
+    "workspace_path",
+    "skill",
+    "plugin",
+    "agent_profile",
+    "team_profile",
+    "cloud_service",
+    "software_package",
+    "compute_host"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/resources/resource_binding.schema.json",
+  "title": "ResourceBinding",
+  "description": "Full resource binding returned by GET; credentials are never included",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "slug",
+    "scope",
+    "enabled",
+    "config",
+    "health_status",
+    "origin",
+    "update_status",
+    "capabilities",
+    "tags",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^res_[0-9a-f]{12}$"
+    },
+    "kind": { "$ref": "resource_kind.schema.json" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "scope": { "$ref": "workspace_scope.schema.json" },
+    "enabled": { "type": "boolean" },
+    "config": { "$ref": "resource_binding_config.schema.json" },
+    "credentials_ref": {
+      "type": ["string", "null"],
+      "description": "Opaque reference; secret material is not exposed"
+    },
+    "has_credentials": {
+      "type": "boolean",
+      "description": "Whether encrypted credentials are attached (secret material not exposed)"
+    },
+    "health_status": {
+      "type": "string",
+      "enum": ["unknown", "ok", "degraded", "error"]
+    },
+    "health_message": { "type": ["string", "null"] },
+    "origin": {
+      "type": "string",
+      "enum": ["local", "system"]
+    },
+    "source_ref": { "type": ["string", "null"] },
+    "pack_ref": {
+      "type": ["string", "null"],
+      "description": "Owning official MCP skill pack id when this binding was materialized from plugins/official-connectors/<id> "
+    },
+    "version": { "type": ["string", "null"] },
+    "latest_version": { "type": ["string", "null"] },
+    "update_status": {
+      "type": "string",
+      "enum": ["unknown", "current", "update_available", "pinned"]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "license": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "description": {
+      "type": "string",
+      "description": "Official catalog display metadata; only present on origin=system bindings"
+    },
+    "category": {
+      "type": "string",
+      "description": "Official catalog grouping key (e.g. literature, chemistry, protein, structure)"
+    },
+    "doc_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "tool_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "namespace": { "type": "string" },
+        "plugin": { "type": "string" },
+        "path": { "type": "string" }
+      },
+      "description": "Display-only metadata: which plugin namespace provides tools backed by this database. Never triggers loading."
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

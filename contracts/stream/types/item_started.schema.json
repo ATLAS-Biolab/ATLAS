@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/types/item_started.schema.json",
+  "title": "item.started payload",
+  "type": "object",
+  "required": ["item_id", "message_type"],
+  "additionalProperties": false,
+  "properties": {
+    "item_id": { "type": "string", "minLength": 1 },
+    "message_type": { "type": "string", "minLength": 1 },
+    "display_content": { "type": "string" },
+    "display_style": { "type": "string" },
+    "tool_name": { "type": ["string", "null"] },
+    "tool_call_id": { "type": ["string", "null"] },
+    "data": { "type": "object" },
+    "created_at": { "type": ["string", "null"] }
+  }
+}

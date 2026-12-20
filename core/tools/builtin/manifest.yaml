@@ -1,0 +1,64 @@
+tools:
+  - name: file_read
+    impl: core.tools.builtin.filesystem:FileReadTool
+    category: filesystem
+  - name: file_write
+    impl: core.tools.builtin.filesystem:FileWriteTool
+    category: filesystem
+  - name: file_edit
+    impl: core.tools.builtin.filesystem:FileEditTool
+    category: filesystem
+  - name: ls
+    impl: core.tools.builtin.filesystem:LsTool
+    category: filesystem
+  - name: grep
+    impl: core.tools.builtin.filesystem:GrepTool
+    category: filesystem
+  - name: glob
+    impl: core.tools.builtin.filesystem:GlobTool
+    category: filesystem
+  - name: bash
+    impl: core.tools.builtin.exec_tools:BashTool
+    category: exec
+  - name: python
+    impl: core.tools.builtin.exec_tools:PythonTool
+    category: exec
+  - name: package_list
+    impl: core.tools.builtin.package_tools:PackageListTool
+    category: exec
+  - name: web_search
+    impl: core.tools.builtin.web_tools:WebSearchTool
+    category: search
+  - name: url_fetch
+    impl: core.tools.builtin.web_tools:UrlFetchTool
+    category: search
+  - name: skill_search
+    impl: core.tools.builtin.search_tools:SkillSearchTool
+    category: search
+  - name: skill_get
+    impl: core.tools.builtin.skill_tools:SkillGetTool
+    category: search
+  - name: skill_publish
+    impl: core.tools.builtin.skill_publish_tool:SkillPublishTool
+    category: resources
+  - name: memory_remember
+    impl: core.tools.builtin.memory_tools:MemoryRememberTool
+    category: memory
+  - name: todo_write
+    impl: core.tools.builtin.todo_tools:TodoWriteTool
+    category: planning
+  - name: list_agents
+    impl: core.tools.builtin.agent_tools:ListAgentsTool
+    category: agents
+  - name: delegate
+    impl: core.tools.builtin.agent_tools:DelegateTool
+    category: agents
+  - name: emit_artifact
+    impl: core.tools.builtin.artifact_tools:EmitArtifactTool
+    category: ui
+  - name: shared_publish
+    impl: core.tools.builtin.shared_tools:SharedPublishTool
+    category: filesystem
+  - name: ask_user
+    impl: core.tools.builtin.clarify_tools:AskUserTool
+    category: interaction

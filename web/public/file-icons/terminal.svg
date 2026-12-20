@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72" fill="none" role="img" aria-labelledby="title">
+  <title id="title">终端图标设计预览</title>
+  <defs>
+    <linearGradient id="window" x1="8" y1="11" x2="58" y2="63" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FBFF"/><stop offset="1" stop-color="#DBEAF9"/></linearGradient>
+    <linearGradient id="prompt" x1="14" y1="29" x2="45" y2="49" gradientUnits="userSpaceOnUse"><stop stop-color="#8FC1F3"/><stop offset="1" stop-color="#598FCE"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="145%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#83AED9" flood-opacity=".13"/></filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <rect x="5" y="10" width="54" height="52" rx="9" fill="url(#window)" stroke="#91B6DF" stroke-width="2"/>
+    <path d="M5 23h54" stroke="#B8D0EC" stroke-width="2"/>
+    <circle cx="13" cy="17" r="2" fill="#A4C9EE"/><circle cx="20" cy="17" r="2" fill="#A4C9EE"/><circle cx="27" cy="17" r="2" fill="#A4C9EE"/>
+    <path d="m15 33 9 8-9 8" stroke="url(#prompt)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 49h15" stroke="url(#prompt)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M11 12h36" stroke="white" stroke-opacity=".72" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>

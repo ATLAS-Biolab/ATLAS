@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/composer/composer_mention.schema.json",
+  "title": "ComposerMention",
+  "type": "object",
+  "required": ["kind", "id", "label"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": ["workspace_path", "resource", "agent_profile"]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "workspace path, res_* id, or profile_id"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "User-visible chip label"
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "Resource slug when kind=resource"
+    },
+    "intent": {
+      "type": "string",
+      "enum": ["cite", "invoke"],
+      "default": "cite",
+      "description": "@ mention is cite; selecting an mcp_server via @ is invoke (session mount). Hidden /mcp off still unmounts."
+    },
+    "resource_kind": {
+      "type": "string",
+      "enum": [
+        "mcp_server",
+        "database",
+        "http_api",
+        "workspace_path",
+        "skill",
+        "plugin",
+        "agent_profile",
+        "team_profile",
+        "cloud_service",
+        "software_package"
+      ],
+      "description": "Catalog kind for message-chip icons. Not injected into the LLM. icon_url stays frontend-only."
+    },
+    "range": {
+      "type": "object",
+      "required": ["start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "resource" } }, "required": ["kind"] },
+      "then": {
+        "properties": {
+          "id": { "type": "string", "pattern": "^res_[0-9a-f]{12}$" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "workspace_path" } }, "required": ["kind"] },
+      "then": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^/(workspace|public)/"
+          }
+        }
+      }
+    }
+  ]
+}

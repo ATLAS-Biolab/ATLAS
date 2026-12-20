@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/stream/types/auth_revoked.schema.json",
+  "title": "auth.revoked payload",
+  "type": "object",
+  "required": ["reason"],
+  "additionalProperties": false,
+  "properties": {
+    "reason": { "type": "string", "minLength": 1 },
+    "message": { "type": "string" }
+  }
+}

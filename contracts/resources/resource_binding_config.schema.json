@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/resources/resource_binding_config.schema.json",
+  "title": "ResourceBindingConfig",
+  "description": "Non-secret connection parameters; shape depends on kind",
+  "oneOf": [
+    {
+      "title": "mcp_server",
+      "type": "object",
+      "required": ["transport"],
+      "additionalProperties": false,
+      "properties": {
+        "transport": {
+          "type": "string",
+          "enum": ["stdio", "http", "sse"],
+          "description": "http = MCP streamable HTTP; sse = legacy SSE; stdio = local process (mcp.allow_stdio)"
+        },
+        "command": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 1
+            },
+            { "type": "string", "minLength": 1 }
+          ],
+          "description": "stdio: executable argv"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "http/sse: MCP server URL"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "stdio process env; values may reference platform secrets as ${VAR}"
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "http/sse request headers; values may reference platform secrets as ${VAR}"
+        },
+        "tool_filter": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Remote tool allowlist; empty = all discovered tools (capped by mcp.max_tools_per_server)"
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "description": "Per-call timeout override; defaults to mcp.call_timeout_ms"
+        },
+        "tools": {
+          "type": "array",
+          "description": "Static fallback descriptors used only when discovery is unavailable",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": true,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "description": { "type": "string" },
+              "parameters": { "type": "object" }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "transport": { "const": "stdio" } }, "required": ["transport"] },
+          "then": { "required": ["command"] }
+        },
+        {
+          "if": { "properties": { "transport": { "const": "sse" } }, "required": ["transport"] },
+          "then": { "required": ["url"] }
+        },
+        {
+          "if": { "properties": { "transport": { "const": "http" } }, "required": ["transport"] },
+          "then": { "required": ["url"] }
+        }
+      ]
+    },
+    {
+      "title": "database",
+      "type": "object",
+      "required": ["dialect", "read_only"],
+      "additionalProperties": false,
+      "properties": {
+        "dialect": {
+          "type": "string",
+          "enum": ["postgresql", "mysql", "sqlite", "mssql", "oracle"]
+        },
+        "host": { "type": "string" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "database": { "type": "string" },
+        "read_only": { "type": "boolean", "default": true },
+        "options": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    {
+      "title": "http_api",
+      "type": "object",
+      "required": ["base_url"],
+      "additionalProperties": false,
+      "properties": {
+        "base_url": { "type": "string", "format": "uri" },
+        "openapi_url": { "type": "string", "format": "uri" },
+        "read_only": { "type": "boolean", "default": true },
+        "default_headers": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "authorize_url": { "type": "string", "format": "uri" },
+        "token_url": { "type": "string", "format": "uri" },
+        "client_id": { "type": "string" },
+        "scopes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    {
+      "title": "workspace_path",
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/(workspace|public)/"
+        }
+      }
+    },
+    {
+      "title": "skill",
+      "type": "object",
+      "required": ["skill_id"],
+      "additionalProperties": false,
+      "properties": {
+        "skill_id": { "type": "string", "minLength": 1 },
+        "body_mode": {
+          "type": "string",
+          "enum": ["summary", "full", "steps_only"],
+          "default": "summary"
+        }
+      }
+    },
+    {
+      "title": "plugin",
+      "type": "object",
+      "required": ["plugin_name"],
+      "additionalProperties": false,
+      "properties": {
+        "plugin_name": { "type": "string", "minLength": 1 },
+        "digest": { "type": "string" },
+        "has_mcp": { "type": "boolean" },
+        "has_skills": { "type": "boolean" },
+        "has_egress_credentials": { "type": "boolean" },
+        "mcp": { "type": "object" },
+        "credential_hosts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "mcp_hosts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "description": { "type": "string" },
+        "description_zh": { "type": "string" },
+        "name_zh": { "type": "string" }
+      }
+    },
+    {
+      "title": "agent_profile",
+      "type": "object",
+      "required": ["instructions"],
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": { "type": "string", "minLength": 1 },
+        "instructions": { "type": "string", "minLength": 1 },
+        "model": { "type": "string" },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+    {
+      "title": "team_profile",
+      "type": "object",
+      "required": ["agent_profile_ids"],
+      "additionalProperties": true,
+      "properties": {
+        "team_id": { "type": "string", "minLength": 1 },
+        "source_template_id": { "type": "string", "minLength": 1, "default": "wave" },
+        "goal_hint": { "type": "string" },
+        "agent_profile_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "coordination": { "type": "object", "additionalProperties": true },
+        "mode": {
+          "type": "string",
+          "enum": ["sequential", "advisory"],
+          "default": "sequential"
+        }
+      }
+    },
+    {
+      "title": "cloud_service",
+      "type": "object",
+      "required": ["service_type"],
+      "additionalProperties": true,
+      "properties": {
+        "service_type": {
+          "type": "string",
+          "enum": ["api", "gpu_inference", "object_storage", "hpc_gateway"]
+        },
+        "base_url": { "type": "string", "format": "uri" },
+        "requires_permission": { "type": "boolean", "default": true }
+      }
+    },
+    {
+      "title": "software_package",
+      "type": "object",
+      "required": ["package"],
+      "additionalProperties": true,
+      "properties": {
+        "package": { "type": "string", "minLength": 1 },
+        "runtime": {
+          "type": "string",
+          "enum": ["local", "container", "hpc"],
+          "default": "container"
+        },
+        "image": { "type": "string" },
+        "requires_permission": { "type": "boolean", "default": true }
+      }
+    },
+    {
+      "title": "compute_host",
+      "type": "object",
+      "required": ["host", "username", "auth_type"],
+      "additionalProperties": false,
+      "properties": {
+        "host": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535, "default": 22 },
+        "username": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "auth_type": {
+          "type": "string",
+          "enum": ["generated_key", "private_key", "password"],
+          "default": "generated_key"
+        },
+        "workdir": { "type": "string", "maxLength": 512, "default": "~" },
+        "scheduler": {
+          "type": "string",
+          "enum": ["auto", "slurm", "none"],
+          "default": "auto"
+        },
+        "host_key_fingerprint": { "type": ["string", "null"], "maxLength": 256 },
+        "public_key": { "type": ["string", "null"], "maxLength": 4096 },
+        "key_fingerprint": { "type": ["string", "null"], "maxLength": 256 },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "probe": { "type": ["object", "null"], "additionalProperties": true }
+      }
+    }
+  ]
+}

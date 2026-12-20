@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72" fill="none" role="img" aria-labelledby="title">
+  <title id="title">压缩包图标设计预览</title>
+  <defs>
+    <linearGradient id="box" x1="10" y1="21" x2="56" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF8E9"/><stop offset=".55" stop-color="#F9E7BE"/><stop offset="1" stop-color="#EFCB8D"/></linearGradient>
+    <linearGradient id="lid" x1="7" y1="12" x2="58" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF5DB"/><stop offset="1" stop-color="#F2D59D"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="145%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#D7AD6D" flood-opacity=".13"/></filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <rect x="10" y="22" width="44" height="42" rx="6" fill="url(#box)" stroke="#D8AD69" stroke-width="2"/>
+    <rect x="5" y="12" width="54" height="15" rx="4" fill="url(#lid)" stroke="#D8AD69" stroke-width="2"/>
+    <path d="M29 27v32" stroke="#E4BE81" stroke-width="8"/>
+    <path d="M32 17v39" stroke="#B9864E" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="2.5 4"/>
+    <rect x="27" y="48" width="10" height="9" rx="2.2" fill="#FDF2D7" stroke="#C99554" stroke-width="1.5"/>
+    <path d="M12 15h30M14 30h10" stroke="white" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

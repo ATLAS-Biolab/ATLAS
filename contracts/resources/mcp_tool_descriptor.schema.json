@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/contracts/resources/mcp_tool_descriptor.schema.json",
+  "title": "McpToolDescriptor",
+  "description": "One remote MCP tool as discovered via tools/list and cached per mcp_server binding. Exposed by resource detail APIs; never carries credentials.",
+  "type": "object",
+  "required": ["remote_name", "registry_name", "input_schema"],
+  "additionalProperties": false,
+  "properties": {
+    "remote_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tool name as reported by the MCP server"
+    },
+    "registry_name": {
+      "type": "string",
+      "pattern": "^mcp__[A-Za-z0-9_-]+__[A-Za-z0-9_-]+$",
+      "maxLength": 64,
+      "description": "Normalized name visible to the LLM: mcp__{slug}__{tool} (no dots; OpenAI/DeepSeek/Anthropic charset)"
+    },
+    "title": { "type": ["string", "null"] },
+    "description": { "type": "string" },
+    "input_schema": {
+      "type": "object",
+      "description": "JSON Schema for tool arguments (MCP inputSchema)"
+    },
+    "read_only": {
+      "type": ["boolean", "null"],
+      "description": "MCP annotations.readOnlyHint; null = undeclared → treated as side-effecting"
+    },
+    "destructive": {
+      "type": ["boolean", "null"],
+      "description": "MCP annotations.destructiveHint"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "False when excluded by tool_filter or per-tool admin toggle"
+    },
+    "discovered_at": { "type": "string", "format": "date-time" }
+  }
+}
