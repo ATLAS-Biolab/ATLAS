@@ -595,6 +595,27 @@
   max-width: 100%;
 }
 
+.markdown-body .mermaid svg .node text,
+.markdown-body .mermaid svg .nodeLabel {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.markdown-body .mermaid svg .edgePaths path:not(.marker),
+.markdown-body .mermaid svg .edgePath .path {
+  stroke-width: 1.65px;
+}
+
+.markdown-body .mermaid svg .node rect,
+.markdown-body .mermaid svg .node polygon {
+  filter: drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.05));
+}
+
+[data-theme="dark"] .markdown-body .mermaid svg .node rect,
+[data-theme="dark"] .markdown-body .mermaid svg .node polygon {
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.28));
+}
+
 .markdown-body details {
   margin: 16px 0;
   padding: 0.35rem 0.5rem;
